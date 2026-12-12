@@ -72,7 +72,17 @@ function generateTags(): string[] {
 const postTags = generateTags();
 ---
 
-<Layout title={`${title} | Academia do Socorrista`} description={description}>
+<Layout title={`${title} | Academia do Socorrista`} description={description} image={heroImage} ogType="article" schema={{
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline: title,
+	description,
+	datePublished: pubDate.toISOString(),
+	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+	...(heroImage ? { image: new URL(heroImage, Astro.site).href } : {}),
+	author: { "@type": "Organization", name: "Academia do Socorrista" },
+	publisher: { "@type": "Organization", name: "Academia do Socorrista" },
+}}>
 	<!-- Barra de progresso de leitura -->
 	<div id="reading-progress-bar" class="reading-progress"></div>
 

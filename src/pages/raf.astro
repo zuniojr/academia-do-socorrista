@@ -1,7 +1,7 @@
 ---
 const title = "Recuperação de Afogados na Prática | Academia do Socorrista";
 const description = "A vítima está fora da água. Mas será que ela está realmente salva? Aprenda os protocolos corretos de recuperação de afogados.";
-const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP";
+const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP?src=raf&utm_source=academia-site&utm_medium=landing&utm_campaign=curso-afogados";
 const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20de%20Recupera%C3%A7%C3%A3o%20de%20Afogados";
 ---
 
@@ -12,6 +12,10 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>{title}</title>
 	<meta name="description" content={description}>
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Academia do Socorrista" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<link rel="canonical" href="https://www.academiadosocorrista.com.br/recuperacao-de-afogados-na-pratica" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">

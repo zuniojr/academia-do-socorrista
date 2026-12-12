@@ -2,9 +2,20 @@
 interface Props {
 	title: string;
 	description?: string;
+	image?: string;
+	ogType?: string;
+	schema?: Record<string, unknown>;
 }
 
-const { title, description = "Academia do Socorrista - Domine o controle de hemorragias e salve vidas. Um projeto focado em instrução e capacitação de socorristas." } = Astro.props;
+const { title, description = "Academia do Socorrista - Capacitação em APH, salvamento aquático e primeiros socorros para socorristas e guarda-vidas.", image, ogType = "website", schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const orgSchema = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	name: "Academia do Socorrista",
+	url: "https://www.academiadosocorrista.com.br",
+};
 ---
 
 <!doctype html>
@@ -16,6 +27,18 @@ const { title, description = "Academia do Socorrista - Domine o controle de hemo
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="Academia do Socorrista" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		{ogImage && <meta name="twitter:image" content={ogImage} />}
+		<script type="application/ld+json" set:html={JSON.stringify(schema ?? orgSchema)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">

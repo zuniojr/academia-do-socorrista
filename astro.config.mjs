@@ -1,9 +1,13 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel/serverless';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   output: 'hybrid',
   adapter: vercel(),
-  site: 'https://www.academiadosocorrista.com.br'
+  site: 'https://www.academiadosocorrista.com.br',
+  integrations: [sitemap({
+    filter: (page) => !/\/(admin|api)(\/|$)/.test(page) && !['/teste-home/','/v1/','/1t/','/21-2/','/braga/','/obrigado/','/ch-obrigado/','/raf/'].some((r) => page.endsWith(r)),
+  })],
 });
 
