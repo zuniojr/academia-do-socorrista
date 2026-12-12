@@ -520,6 +520,26 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 			color: rgba(160,180,200,0.5);
 		}
 
+		.hero-badge{display:inline-block;border:1px solid var(--orange);color:var(--orange);border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+		.trust-line{color:var(--muted);font-size:.95rem;margin:0 auto 26px}
+		.trust-line strong{color:var(--white)}
+		.video-caption{color:var(--muted);font-size:.9rem;margin-top:14px}
+		.price-line{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;color:var(--white);margin-bottom:8px}
+		.price-line span{color:var(--orange)}
+		.price-sub{color:var(--muted);margin-bottom:24px}
+		.season-line{color:var(--orange);font-weight:700;margin-top:20px}
+		.authority{display:flex;gap:32px;align-items:center;max-width:900px;margin:0 auto}
+		.authority img{width:260px;height:260px;object-fit:cover;border-radius:16px;flex-shrink:0}
+		.authority h3{font-size:1.8rem;margin-bottom:12px}
+		.authority ul{list-style:none;color:var(--muted);line-height:2}
+		@media(max-width:700px){.authority{flex-direction:column;text-align:center}.authority img{width:220px;height:220px}}
+		.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1000px;margin:0 auto}
+		.module{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:22px;text-align:left}
+		.module h3{color:var(--orange);font-size:1rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+		.module ul{list-style:none;color:var(--muted);line-height:1.9;font-size:.95rem}
+		.whatsapp-float{position:fixed;right:18px;bottom:84px;z-index:998;background:#25D366;color:#000;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+		@media(min-width:769px){.whatsapp-float{bottom:22px}}
+
 		/* ─── STICKY CTA (mobile) ──────────────────────── */
 		.sticky-cta {
 			position: fixed;
@@ -553,8 +573,10 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
 	<div class="hero-logo">ACADEMIA DO SOCORRISTA</div>
-	<h1>RECUPERAÇÃO<br>DE AFOGADOS<br>NA PRÁTICA</h1>
-	<p class="hero-subtitle">A vítima está fora da água. Mas será que ela está realmente salva?</p>
+	<div class="hero-badge">Para guarda-vidas, bombeiros e socorristas</div>
+	<h1>A vítima saiu da água.<br>E agora?</h1>
+	<p class="hero-subtitle">A vítima está fora da água. Mas será que ela está realmente salva? Aprenda o passo a passo do atendimento pós-afogamento — classificação, posicionamento, ventilação e RCP — para conduzir os primeiros minutos sem travar na sequência.</p>
+	<p class="trust-line"><strong>Curso online</strong> · 25 aulas em vídeo · Acesso por 1 ano · Garantia de 7 dias · Suporte no WhatsApp</p>
 	<div class="video-wrapper">
 		<div id="yt-player"></div>
 	</div>
@@ -598,15 +620,19 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 			});
 		};
 	</script>
+	<p class="video-caption">Assista: por que os primeiros minutos fora da água decidem o desfecho.</p>
 </section>
 
 <!-- ─── CTA 1 ─────────────────────────────────────────── -->
 <section class="cta-band">
-	<p>Conduza as Emergências ATUALIZADO e com TOTAL SEGURANÇA</p>
+	<p>Curso de Recuperação de Afogados na Prática</p>
+	<div class="price-line">Por apenas <span>R$ 97</span></div>
+	<p class="price-sub">Acesso por 1 ano · Garantia de 7 dias · Pagamento seguro pela Kiwify</p>
 	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">
-		GARANTA SUA VAGA AGORA
-		<small>(Você está a um clique de ficar na frente de 98% dos socorristas)</small>
+		QUERO ME INSCREVER AGORA
+		<small>Acesso imediato após a compra</small>
 	</a>
+	<p class="season-line">Estação Verão: revise a sequência antes da força máxima nas praias, a partir de 17/12.</p>
 </section>
 
 <!-- ─── WHAT IS ───────────────────────────────────────── -->
@@ -614,15 +640,33 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 <div class="section">
 	<h2 class="section-title">O que é o curso RECUPERAÇÃO DE AFOGADOS NA PRÁTICA?</h2>
 	<p>O <strong>Curso de Recuperação de Afogados na Prática</strong> foi desenvolvido para <strong>guarda-vidas, bombeiros, guardiões de piscina, professores de natação, surfistas</strong> e qualquer pessoa que queira estar preparada para agir com total confiança no atendimento pós-afogamento.</p>
-	<p>Com um treinamento <strong>intensivo</strong>, você aprenderá <strong>protocolos atualizados e testados</strong> para lidar com emergências reais, garantindo um atendimento rápido e eficaz.</p>
+	<p>Com um treinamento <strong>intensivo</strong>, você aprenderá <strong>a sequência de atendimento pós-afogamento, grau a grau</strong> para lidar com emergências reais, para conduzir o atendimento com ordem e segurança.</p>
 	<p>Através de <strong>um passo a passo</strong>, você desenvolverá um <strong>raciocínio ágil</strong>, aprendendo a estabilizar a vítima, prevenir complicações e garantir que o resgate não se transforme em uma tragédia.</p>
-	<p>Ao final do curso, você estará <strong>pronto para qualquer desafio</strong>, sabendo que possui as competências necessárias para salvar vidas <strong>sem perder tempo valioso.</strong></p>
+	<p>Ao final do curso, você terá a sequência revisada e organizada para agir com mais confiança <strong>sem perder tempo valioso.</strong></p>
 </div>
 </div>
 
+<!-- ─── AUTHORITY ─────────────────────────────────────── -->
+<section style="background: var(--dark); padding: 70px 20px;">
+	<h2 class="section-title">Quem ensina</h2>
+	<div class="authority">
+		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" />
+		<div>
+			<h3>Helber Braga</h3>
+			<ul>
+				<li>🚒 Bombeiro</li>
+				<li>🏊🏽‍♂️ Salvamento aquático</li>
+				<li>🪢 Salvamento em altura</li>
+				<li>🎓 Especialista em Urgência, Emergência e APH</li>
+			</ul>
+			<p style="color:var(--muted);line-height:1.8;margin-top:16px;">É o Braga quem conduz o Curso de Recuperação de Afogados na Prática, direto ao ponto e sem enrolação: um tema só, tratado em profundidade, do panorama e dos protocolos ao tratamento de cada grau e à RCP com DEA.</p>
+		</div>
+	</div>
+</section>
+
 <!-- ─── SOCIAL PROOF ──────────────────────────────────── -->
 <section class="proof-section">
-	<h2 class="proof-title">Veja o que acontece com quem decidiu agir, dominar as técnicas certas e hoje é referência no atendimento pós-afogamento.</h2>
+	<h2 class="proof-title">Veja o que acontece com quem decidiu agir, dominar as técnicas certas e decidiu se preparar para o atendimento pós-afogamento.</h2>
 	<p class="proof-subtitle">Eles não ficaram esperando o momento perfeito. Eles se prepararam. E agora, quando cada segundo conta, <strong>eles fazem a diferença.</strong></p>
 	<p class="proof-subtitle-2">Aqui estão as histórias de quem tomou essa decisão.</p>
 
@@ -661,7 +705,8 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 		</div>
 	</div>
 
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">GARANTA SUA VAGA AGORA</a>
+	<div class="price-line">Por apenas <span>R$ 97</span></div><p class="price-sub">Acesso por 1 ano · Garantia de 7 dias</p>
+	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">QUERO ME INSCREVER AGORA</a>
 </section>
 
 <!-- ─── EMPATHY ───────────────────────────────────────── -->
@@ -679,29 +724,17 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 		<div class="empathy-card">
 			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando sozinha" />
 			<div class="empathy-card-text">
-				... se sente sozinha, perdida e com falta de um suporte mais próximo que atenda as dúvidas que você tem?
+				... se sente sozinho, perdido e com falta de um suporte mais próximo que atenda as dúvidas que você tem?
 			</div>
 		</div>
 		<div class="empathy-card">
 			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" />
 			<div class="empathy-card-text">
-				... se sente frustrado e está a ponto de desistir, por não conseguir por prática o que estuda, mesmo já tendo feito algum curso?
+				... se sente frustrado e está a ponto de desistir, por não conseguir pôr em prática o que estuda, mesmo já tendo feito algum curso?
 			</div>
 		</div>
 	</div>
 
-	<div class="empathy-questions">
-		<p class="empathy-q-title">EU SEI O QUE VOCÊ ESTA PENSANDO:</p>
-		<p class="empathy-q">"SERÁ QUE ISSO DARIA CERTO PRA MIM?"</p>
-		<p class="empathy-q">"SERÁ QUE EU VOU TER TEMPO?"</p>
-		<p class="empathy-q">"SERÁ QUE VOU LEMBRAR DE TUDO NA HORA DO RESGATE?"</p>
-		<p class="empathy-q">"SERÁ QUE ESSE CURSO REALMENTE FUNCIONA?"</p>
-		<p class="empathy-q">"E SE EU TIVER DÚVIDAS DURANTE O CURSO?"</p>
-	</div>
-
-	<p class="empathy-text" style="margin-top: 50px;">Eu sei exatamente como é sentir essa insegurança, porque já passei por isso.</p>
-	<p class="empathy-text">Mas e se eu te dissesse que você pode aprender a salvar uma vida com segurança, sem precisar de anos de experiência? Seria importante para você?</p>
-	<div class="big-sim">SIM?</div>
 </div>
 </section>
 
@@ -721,35 +754,26 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 
 
 
-<!-- ─── BENEFITS ──────────────────────────────────────── -->
+<!-- ─── GRADE ─────────────────────────────────────────── -->
 <div style="background: var(--dark);">
-<div class="benefits-section">
-	<h2 class="benefits-title">O que você vai aprender:</h2>
-	<div class="benefit-item">
-		<span class="benefit-check">✔</span>
-		<p><strong>Avaliação completa da vítima aquática:</strong> como identificar sinais vitais e o estado real do paciente após a retirada da água.</p>
+<div class="benefits-section" style="max-width:1100px;">
+	<h2 class="benefits-title">Grade do curso: 25 aulas em vídeo</h2>
+	<div class="grade">
+		<div class="module"><h3>Comece por aqui</h3><ul><li>Comece por aqui</li></ul></div>
+		<div class="module"><h3>Módulo 1 · Panorama</h3><ul><li>Panorama atual</li><li>OMS</li><li>Sobrasa</li></ul></div>
+		<div class="module"><h3>Módulo 2 · Protocolos</h3><ul><li>Princípios, preferências e protocolos</li><li>ILCOR</li></ul></div>
+		<div class="module"><h3>Módulo 3 · Entendendo o afogamento</h3><ul><li>Afogamento</li><li>Anatomia do corpo humano</li><li>Fisiopatologia do afogamento</li><li>Reagindo a afogamentos (5 aulas)</li><li>Entendendo a fisiopatologia do afogamento</li></ul></div>
+		<div class="module"><h3>Módulo 4 · Classificação</h3><ul><li>Classificação de afogamentos</li></ul></div>
+		<div class="module"><h3>Módulo 5 · Equipamentos</h3><ul><li>Equipamentos de oxigenoterapia</li></ul></div>
+		<div class="module"><h3>Módulo 6 · Tratamento grau a grau</h3><ul><li>Entendendo o tratamento do afogado</li><li>Por que lateralizar para o lado direito</li><li>Tratamento grau 1 e grau 2</li><li>Tratamento grau 3 e grau 4</li><li>Tratamento grau 5</li><li>Tratamento do grau 6</li></ul></div>
+		<div class="module"><h3>Módulo 7 · PCR e RCP</h3><ul><li>Parada cardiorrespiratória (PCR)</li><li>Como executar uma RCP de alta qualidade</li><li>Utilização do DEA no afogamento</li></ul></div>
 	</div>
-	<div class="benefit-item">
-		<span class="benefit-check">✔</span>
-		<p><strong>Protocolo pós-afogamento atualizado:</strong> as etapas corretas de atendimento seguindo as diretrizes internacionais mais recentes.</p>
-	</div>
-	<div class="benefit-item">
-		<span class="benefit-check">✔</span>
-		<p><strong>RCP em vítimas de afogamento:</strong> técnicas específicas que fazem a diferença entre a vida e a morte.</p>
-	</div>
-	<div class="benefit-item">
-		<span class="benefit-check">✔</span>
-		<p><strong>Manejo de complicações:</strong> como lidar com vômito, hipotermia e parada cardiorrespiratória em ambiente aquático.</p>
-	</div>
-	<div class="benefit-item">
-		<span class="benefit-check">✔</span>
-		<p><strong>Raciocínio clínico rápido:</strong> tomada de decisão sob pressão para guarda-vidas e socorristas.</p>
-	</div>
-
 	<div style="text-align:center; margin-top: 50px;">
+		<div class="price-line">Por apenas <span>R$ 97</span></div>
+		<p class="price-sub">Acesso por 1 ano · Garantia de 7 dias · Suporte no WhatsApp</p>
 		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">
-			GARANTA SUA VAGA AGORA
-			<small>(Acesso imediato após a compra)</small>
+			QUERO ME INSCREVER AGORA
+			<small>Acesso imediato após a compra</small>
 		</a>
 	</div>
 </div>
@@ -785,7 +809,26 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 		<div class="faq-answer">Você tem 7 dias de garantia total. Se não ficar satisfeito, devolvemos 100% do seu investimento.</div>
 	</div>
 
+	<div class="faq-item">
+		<div class="faq-question">Quanto custa e como pago?</div>
+		<div class="faq-answer">O investimento é de R$ 97, com pagamento seguro pela Kiwify. O acesso é liberado após a confirmação da compra.</div>
+	</div>
+	<div class="faq-item">
+		<div class="faq-question">Quantas aulas são?</div>
+		<div class="faq-answer">São 25 aulas em vídeo, do panorama e dos protocolos ao tratamento de cada grau de afogamento, RCP de alta qualidade e uso do DEA. A grade completa está nesta página.</div>
+	</div>
+	<div class="faq-item">
+		<div class="faq-question">O curso substitui a formação oficial?</div>
+		<div class="faq-answer">Não. O curso é revisão e aprofundamento para quem já atua ou estuda na área. Ele não substitui a formação oficial, o protocolo vigente do seu serviço nem a orientação médica.</div>
+	</div>
+	<div class="faq-item">
+		<div class="faq-question">Serve para reciclagem e preparação?</div>
+		<div class="faq-answer">Serve para revisar a sequência do atendimento pós-afogamento antes da temporada e manter a conduta de cada grau fresca na memória, no seu ritmo, durante 1 ano de acesso.</div>
+	</div>
+
 	<div style="text-align:center; margin-top: 50px;">
+		<div class="price-line">Por apenas <span>R$ 97</span></div>
+		<p class="price-sub">Acesso por 1 ano · Garantia de 7 dias</p>
 		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">QUERO ME INSCREVER AGORA</a>
 	</div>
 </div>
@@ -803,9 +846,11 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 	<p class="footer-copy">© {new Date().getFullYear()} Academia do Socorrista. Todos os direitos reservados.</p>
 </footer>
 
+<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="whatsapp-float">Tirar dúvida no WhatsApp</a>
+
 <!-- ─── STICKY CTA MOBILE ─────────────────────────────── -->
 <div class="sticky-cta">
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer">🔒 GARANTA SUA VAGA AGORA</a>
+	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer">QUERO ME INSCREVER · R$ 97</a>
 </div>
 
 </body>
