@@ -545,6 +545,14 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 			.sticky-cta { display: block; }
 			body { padding-bottom: 60px; }
 		}
+
+		/* ─── AUTHORITY / QUEM ENSINA ─────────────────────── */
+		.authority-title { color: var(--orange) !important; }
+		.authority{display:flex;gap:32px;align-items:center;max-width:900px;margin:0 auto}
+		.authority img{width:260px;height:260px;object-fit:cover;border-radius:50%;flex-shrink:0;box-shadow:0 0 50px rgba(0,102,255,.45);border:1px solid rgba(120,190,255,.45)}
+		.authority h3{font-size:1.8rem;margin-bottom:12px}
+		.authority ul{list-style:none;color:var(--muted);line-height:2}
+		@media(max-width:700px){.authority{flex-direction:column;text-align:center}.authority img{width:220px;height:220px}}
 	</style>
 </head>
 <body>
@@ -618,6 +626,25 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 	<p>Ao final do curso, você estará <strong>pronto para qualquer desafio</strong>, sabendo que possui as competências necessárias para salvar vidas <strong>sem perder tempo valioso.</strong></p>
 </div>
 </div>
+
+<!-- ─── AUTHORITY ─────────────────────────────────────── -->
+<section style="background: var(--dark); padding: 70px 20px;">
+	<h2 class="section-title authority-title">Quem ensina</h2>
+	<div class="authority">
+		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" />
+		<div>
+			<h3>Helber Braga</h3>
+			<ul>
+				<li>🚒 Bombeiro Militar em Santa Catarina</li>
+				<li>🏊🏽‍♂️ Instrutor de Salvamento Aquático</li>
+				<li>🪢 Instrutor de Salvamento em Altura</li>
+				<li>🎓 Especialista em Urgência, Emergência e APH</li>
+			</ul>
+			<p style="color:var(--muted);line-height:1.8;margin-top:16px;">Quem conduz o curso é o Cb Helber Braga, bombeiro militar e instrutor que vive o salvamento aquático na prática.<br />Aqui não há conteúdo genérico: é um tema só, tratado em profundidade, do panorama e dos protocolos à classificação do afogamento, ao tratamento de cada grau e ao atendimento da PCR com RCP de alta qualidade e DEA.<br />Você aprende o que fazer, por que fazer e em que ordem agir quando a vítima sai da água.</p>
+			<p style="color:var(--muted);line-height:1.8;margin-top:24px;">A diferença entre um profissional comum e um profissional de referência aparece nos segundos em que todo mundo trava.<br />Quando você domina a conduta certa, o medo dá lugar à precisão.<br />Você deixa de agir no improviso ou na dúvida e passa a assumir o controle da ocorrência com clareza, técnica e liderança. Se você escolheu estar na linha de frente na praia, na piscina, no atendimento pré-hospitalar ou na saúde, elevar o seu nível técnico não é um diferencial no currículo: é a garantia de que, na hora em que uma vida depender das suas mãos, você estará pronto.</p>
+		</div>
+	</div>
+</section>
 
 <!-- ─── SOCIAL PROOF ──────────────────────────────────── -->
 <section class="proof-section">
