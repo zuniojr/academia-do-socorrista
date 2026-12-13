@@ -18,7 +18,7 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 	<meta property="og:description" content={description} />
 	<link rel="canonical" href="https://www.academiadosocorrista.com.br/recuperacao-de-afogados-na-pratica" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Caveat:wght@600&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -564,17 +564,63 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 			.sticky-cta { display: block; }
 			body { padding-bottom: 60px; }
 		}
+
+/* ─── ESTILO BANNER (13/12) ─── */
+:root{--dark:#01040a;--dark-2:#04101f;--orange:#ffb400;--orange-dark:#e09a00;--blue:#1e9bff;--blue-light:#8fd0ff;--lime:#a6f750;--muted:#b8c9da}
+body{background:#01040a;overflow-x:hidden}
+.marquee{background:linear-gradient(90deg,#ffb400,#ffc61a,#ffb400);color:#000;overflow:hidden;white-space:nowrap;padding:9px 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;font-size:1rem;text-transform:uppercase}
+.marquee-track{display:inline-flex;animation:marquee 22s linear infinite;will-change:transform}
+.marquee-track span{padding-right:28px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+.hero{padding:44px 20px 54px;background:radial-gradient(ellipse 70% 46% at 50% 88%,rgba(0,102,255,.55),rgba(0,40,110,.25) 45%,transparent 72%),linear-gradient(180deg,#01040a 0%,#020d1d 60%,#03142a 100%)}
+.hero-badge{border-color:rgba(143,208,255,.55);color:var(--blue-light);background:rgba(0,60,140,.25)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(2.9rem,9vw,6.2rem);line-height:.98;letter-spacing:.01em;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(180deg,#bfe6ff 0%,#4db8ff 45%,#0077ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.decide{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,6vw,3.6rem);line-height:1.05;border:2px solid rgba(77,184,255,.75);border-radius:16px;padding:8px 30px 12px;margin:6px 0 26px;background:rgba(0,30,80,.35);box-shadow:0 0 26px rgba(0,119,255,.35) inset}
+.decide b{color:var(--blue);font-weight:800}
+.hero-subtitle{color:#e8f1f9;font-size:clamp(1rem,2.6vw,1.35rem);line-height:1.55;max-width:760px}
+.hero-subtitle .green{color:var(--lime);font-weight:700}
+.offer-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:8px auto 26px;text-align:left}
+.offer-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#061a33,#03101f);border:1px solid rgba(120,190,255,.45);border-radius:18px;padding:22px 24px}
+.offer-card .big{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;color:var(--blue-light);line-height:1}
+.offer-card .small{color:#e8f1f9;font-size:clamp(.95rem,2.4vw,1.2rem);margin-top:8px}
+.offer-card .icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:5.2rem;opacity:.16;line-height:1}
+@media(max-width:560px){.offer-cards{gap:10px}.offer-card{padding:16px}.offer-card .icon{font-size:3.4rem}}
+.btn-cta{background:var(--lime);border-radius:999px;padding:20px 48px;font-size:1.15rem;box-shadow:0 0 34px rgba(166,247,80,.45)}
+.btn-cta:hover{background:#bfff78}
+.btn-cta small{color:rgba(0,0,0,.65)}
+.hero .btn-cta{display:block;max-width:820px;margin:0 auto 34px}
+.video-zone{position:relative;max-width:860px;margin:0 auto}
+.video-wrapper{border:1px solid rgba(120,190,255,.5);border-radius:18px;box-shadow:0 0 70px rgba(0,102,255,.55),0 30px 60px rgba(0,0,0,.7)}
+.signature{font-family:'Caveat',cursive;font-size:2.2rem;color:#fff;text-align:right;max-width:860px;margin:10px auto 0;transform:rotate(-3deg)}
+.section-title,.module h3,.author-role{color:var(--blue-light)}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:.03em}
+.price-line span{color:var(--lime)}
+.season-line{color:#ffc61a}
+.good-news{background:linear-gradient(90deg,#ffb400,#ffc61a)}
+.module,.testimonial-card,.empathy-card{background:linear-gradient(160deg,#061a33,#03101f);border:1px solid rgba(120,190,255,.28)}
+.authority img{box-shadow:0 0 50px rgba(0,102,255,.45);border:1px solid rgba(120,190,255,.45)}
+.sticky-cta{background:var(--lime)}
+.footer-links a:hover{color:var(--lime)}
 	</style>
 </head>
 <body>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span><span>▲ Recuperação de Afogados na Prática</span></div></div>
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
 	<div class="hero-logo">ACADEMIA DO SOCORRISTA</div>
 	<div class="hero-badge">Para guarda-vidas, bombeiros e socorristas</div>
-	<h1>A vítima saiu da água.<br>E agora?</h1>
-	<p class="hero-subtitle">A vítima está fora da água. Mas será que ela está realmente salva? Aprenda o passo a passo do atendimento pós-afogamento — classificação, posicionamento, ventilação e RCP — para conduzir os primeiros minutos sem travar na sequência.</p>
-	<p class="trust-line"><strong>Curso online</strong> · 25 aulas em vídeo · Acesso por 1 ano · Garantia de 7 dias · Suporte no WhatsApp</p>
+	<h1>A vítima saiu da água.<br><span class="grad">Agora é com você.</span></h1>
+	<div class="decide">Decida se ela <b>vive.</b></div>
+	<p class="hero-subtitle">Aprenda o protocolo pós-afogamento <span class="green">atualizado</span>, passo a passo, em um curso <span class="green">100% online</span> e com certificado.</p>
+	<div class="offer-cards">
+		<div class="offer-card"><div class="big">70%</div><div class="small">de desconto</div><div class="icon">🏷️</div></div>
+		<div class="offer-card"><div class="big">7 dias</div><div class="small">de garantia incondicional</div><div class="icon">🛡️</div></div>
+	</div>
+	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">QUERO ME INSCREVER AGORA</a>
+	<div class="video-zone">
 	<div class="video-wrapper">
 		<div id="yt-player"></div>
 	</div>
@@ -618,6 +664,9 @@ const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenh
 			});
 		};
 	</script>
+	<div class="signature">Helber Braga</div>
+	</div>
+	<p class="trust-line" style="margin-top:18px"><strong>Curso online</strong> · 25 aulas em vídeo · Acesso por 1 ano · Garantia de 7 dias · Suporte no WhatsApp</p>
 	<p class="video-caption">Assista: por que os primeiros minutos fora da água decidem o desfecho.</p>
 </section>
 
