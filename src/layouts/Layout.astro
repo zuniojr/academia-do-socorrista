@@ -16,6 +16,7 @@ const orgSchema = {
 	name: "Academia do Socorrista",
 	url: "https://www.academiadosocorrista.com.br",
 };
+import Analytics from '@vercel/analytics/astro';
 ---
 
 <!doctype html>
@@ -52,6 +53,7 @@ const orgSchema = {
 
 			gtag('config', 'G-FX8EJDXMK2');
 		</script>
+		<Analytics />
 	</head>
 	<body>
 		<slot />
