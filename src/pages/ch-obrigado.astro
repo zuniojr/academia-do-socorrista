@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const title = "Obrigado | Academia do Socorrista";
 const description = "Obrigado por confiar na nossa missão. Siga as instruções para acessar o seu conteúdo.";
+import Analytics from '@vercel/analytics/astro';
 ---
 
 <!DOCTYPE html>
@@ -227,6 +228,7 @@ const description = "Obrigado por confiar na nossa missão. Siga as instruções
 			}
 		}
 	</style>
+	<Analytics />
 </head>
 <body>
 	<header>
