@@ -596,6 +596,16 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			.cta-garantias { margin-top: 14px; }
 		}
 
+		/* ─── ESPAÇOS COMPACTOS (mobile) ─────────────────────── */
+		@media (max-width: 768px) {
+			.proof-section { padding-bottom: 28px; }
+			.empathy-wrap { padding-top: 28px !important; padding-bottom: 16px !important; }
+			.empathy-section { padding-top: 0; padding-bottom: 0; }
+			.big-sim { margin-bottom: 12px; }
+			.desc-section { padding-top: 28px; padding-bottom: 24px; }
+			.benefits-section { padding-top: 24px; }
+		}
+
 		/* ─── AUTHORITY / QUEM ENSINA ─────────────────────── */
 		.authority-section{background:#FFFFFF;color:#0a1a2e;padding:70px 20px}
 		.authority-title { color: #d97706 !important; }
@@ -757,7 +767,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </section>
 
 <!-- ─── EMPATHY ───────────────────────────────────────── -->
-<section style="background: var(--dark); padding: 70px 20px 35px;">
+<section class="empathy-wrap" style="background: var(--dark); padding: 70px 20px 35px;">
 <div class="empathy-section">
 	<p class="empathy-label">MAS ANTES DE CONTINUAR, ME CONTA SE VOCÊ...</p>
 
