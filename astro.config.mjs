@@ -7,7 +7,7 @@ export default defineConfig({
   adapter: vercel(),
   site: 'https://www.academiadosocorrista.com.br',
   integrations: [sitemap({
-    filter: (page) => !/\/(admin|api)(\/|$)/.test(page) && !['/teste-home/','/v1/','/1t/','/21-2/','/braga/','/obrigado/','/ch-obrigado/','/raf/'].some((r) => page.endsWith(r)),
+    filter: (page) => !/\/(admin|api)(\/|$)/.test(page) && !['/teste-home/','/v1/','/1t/','/21-2/','/braga/','/obrigado/','/ch-obrigado/','/raf/','/recuperacao-de-afogados/'].some((r) => page.endsWith(r)),
   })],
 });
 
