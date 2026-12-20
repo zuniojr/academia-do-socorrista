@@ -73,8 +73,21 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			max-width: 100%;
 		}
 
+		.hero-course {
+			display: inline-block;
+			font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+			font-weight: 800;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--orange);
+			border: 1px solid rgba(246, 157, 44, 0.55);
+			border-radius: 999px;
+			padding: 7px 14px;
+			margin-bottom: 18px;
+		}
+
 		.hero h1 {
-			font-size: clamp(1.7rem, 4.5vw, 3rem);
+			font-size: clamp(1.85rem, 5.5vw, 3.4rem);
 			font-weight: 900;
 			line-height: 1.1;
 			text-transform: uppercase;
@@ -679,6 +692,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		@media (max-width: 768px) {
 			.hero { padding-top: 18px; }
 			.hero-logo { margin-bottom: 12px; }
+			.hero-course { margin-bottom: 12px; padding: 6px 12px; font-size: 0.66rem; letter-spacing: 0.08em; }
 			.hero h1 { margin-bottom: 12px; }
 			.hero-subtitle { margin-bottom: 16px; }
 			.cta-band { padding: 24px 20px 32px; }
@@ -716,8 +730,9 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
 	<div class="hero-logo">ACADEMIA DO SOCORRISTA</div>
-	<h1>RECUPERAÇÃO<br>DE AFOGADOS<br>NA PRÁTICA</h1>
-	<p class="hero-subtitle">A vítima está fora da água. Mas será que ela está realmente salva?</p>
+	<div class="hero-course">Curso Recuperação de Afogados na Prática</div>
+	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
+	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
 		<div id="yt-player"></div>
 	</div>
@@ -765,7 +780,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 <!-- ─── CTA 1 ─────────────────────────────────────────── -->
 <section class="cta-band">
-	<p>Conduza as Emergências ATUALIZADO e com TOTAL SEGURANÇA</p>
+	<p>Conduza emergências aquáticas com confiança e técnica atualizada</p>
 	<div class="cta-principal">
 		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">GARANTA SUA VAGA AGORA</a>
 		<div class="cta-preco">R$ 97 à vista<br>ou 12x de R$ 10,03</div>
