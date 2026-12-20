@@ -5,6 +5,7 @@ const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP?src=raf&utm_source=academ
 const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20de%20Recupera%C3%A7%C3%A3o%20de%20Afogados";
 import Analytics from '@vercel/analytics/astro';
 import MetaPixel from '../components/MetaPixel.astro';
+import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 ---
 
 <!DOCTYPE html>
@@ -902,6 +903,7 @@ body{background:#01040a;overflow-x:hidden}
 	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer">QUERO ME INSCREVER · R$ 97</a>
 </div>
 
+	<RepasseEtiquetas />
 </body>
 </html>
 

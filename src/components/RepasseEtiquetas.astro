@@ -1,0 +1,27 @@
+---
+/**
+ * Repasse de etiquetas src/utm da URL da página para os links de checkout
+ * da Kiwify. Se a visita chegar com ?src=... e/ou utm_*, esses valores
+ * substituem os parâmetros fixos dos botões; sem etiqueta, nada muda.
+ * Só altera src/utm_* — afid e demais parâmetros ficam intactos.
+ */
+---
+
+<script is:inline>
+	(function () {
+		var keys = ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+		var params = new URLSearchParams(window.location.search);
+		var hasTag = keys.some(function (k) { return params.get(k); });
+		if (!hasTag) return;
+		document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function (a) {
+			try {
+				var url = new URL(a.href);
+				keys.forEach(function (k) {
+					var v = params.get(k);
+					if (v) url.searchParams.set(k, v);
+				});
+				a.href = url.toString();
+			} catch (e) {}
+		});
+	})();
+</script>
