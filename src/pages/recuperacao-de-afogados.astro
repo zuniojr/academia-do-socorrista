@@ -195,7 +195,8 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		@media (max-width: 640px) {
 			.cta-principal { flex-direction: column; gap: 14px; }
 			.cta-preco { text-align: center; }
-			.cta-garantias { flex-direction: column; align-items: center; gap: 10px; }
+			.cta-garantias { flex-direction: column; align-items: center; gap: 10px; padding: 0 16px; }
+			.cta-garantias span { max-width: 100%; justify-content: center; text-align: center; }
 		}
 
 		/* ─── WHAT IS ──────────────────────────────────── */
@@ -680,12 +681,12 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<p>Conduza as Emergências ATUALIZADO e com TOTAL SEGURANÇA</p>
 	<div class="cta-principal">
 		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">GARANTA SUA VAGA AGORA</a>
-		<div class="cta-preco">R$ 97 à vista</div>
+		<div class="cta-preco">R$ 97 à vista<br>ou 12x de R$ 10,03</div>
 	</div>
 	<div class="cta-garantias">
 		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Garantia incondicional de 7 dias</span>
 		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Acesso imediato</span>
-		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Suporte no WhatsApp</span>
+		<span>🎖️ Ensinado por Bombeiro Militar especialista em resgate aquático</span>
 	</div>
 </section>
 
