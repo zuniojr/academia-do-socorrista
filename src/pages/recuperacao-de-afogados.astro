@@ -155,6 +155,49 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			color: rgba(0,0,0,0.7);
 		}
 
+
+		/* ─── CTA PRINCIPAL: botão + preço + garantias ─── */
+		.cta-principal {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 22px;
+			flex-wrap: wrap;
+		}
+		.cta-preco {
+			text-align: left;
+			color: var(--white);
+			font-size: 1.05rem;
+			font-weight: 700;
+			line-height: 1.35;
+		}
+		.cta-garantias {
+			display: flex;
+			justify-content: center;
+			gap: 14px 34px;
+			flex-wrap: wrap;
+			margin-top: 22px;
+			color: rgba(255,255,255,0.88);
+			font-size: 0.92rem;
+			font-weight: 600;
+		}
+		.cta-garantias span {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+		.cta-garantias svg {
+			width: 19px;
+			height: 19px;
+			flex: none;
+			color: var(--orange);
+		}
+		@media (max-width: 640px) {
+			.cta-principal { flex-direction: column; gap: 14px; }
+			.cta-preco { text-align: center; }
+			.cta-garantias { flex-direction: column; align-items: center; gap: 10px; }
+		}
+
 		/* ─── WHAT IS ──────────────────────────────────── */
 		.section {
 			padding: 70px 20px;
@@ -635,10 +678,15 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <!-- ─── CTA 1 ─────────────────────────────────────────── -->
 <section class="cta-band">
 	<p>Conduza as Emergências ATUALIZADO e com TOTAL SEGURANÇA</p>
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">
-		GARANTA SUA VAGA AGORA
-		<small>(Você está a um clique de ficar na frente de 98% dos socorristas)</small>
-	</a>
+	<div class="cta-principal">
+		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">GARANTA SUA VAGA AGORA</a>
+		<div class="cta-preco">R$ 97 à vista</div>
+	</div>
+	<div class="cta-garantias">
+		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Garantia incondicional de 7 dias</span>
+		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Acesso imediato</span>
+		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Suporte no WhatsApp</span>
+	</div>
 </section>
 
 <!-- ─── WHAT IS ───────────────────────────────────────── -->
