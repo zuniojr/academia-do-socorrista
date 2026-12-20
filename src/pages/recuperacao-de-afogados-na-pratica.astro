@@ -39,6 +39,20 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			color: var(--white);
 		}
 
+		/* ─── FAIXA TOPO ────────────────────────────────── */
+		.faixa-topo {
+			background-color: #c62828;
+			color: #FFFFFF;
+			text-align: center;
+			font-weight: 700;
+			font-size: clamp(0.8rem, 3.5vw, 1rem);
+			line-height: 1.35;
+			padding: 10px 16px;
+			width: 100%;
+			max-width: 100%;
+			overflow-wrap: break-word;
+		}
+
 		/* ─── HERO ──────────────────────────────────────── */
 		.hero {
 			text-align: center;
@@ -46,20 +60,22 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			background: linear-gradient(180deg, #020b18 0%, #0a1530 100%);
 		}
 
-		.hero-logo {
-			font-size: clamp(0.38rem, 2.8vw, 0.7rem);
-			letter-spacing: clamp(0.04em, 0.4vw, 0.1em);
-			color: var(--muted);
+
+		.hero-course {
+			display: inline-block;
+			font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+			font-weight: 800;
+			letter-spacing: 0.14em;
 			text-transform: uppercase;
-			margin-bottom: 20px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			max-width: 100%;
+			color: var(--orange);
+			border: 1px solid rgba(246, 157, 44, 0.55);
+			border-radius: 999px;
+			padding: 7px 14px;
+			margin-bottom: 18px;
 		}
 
 		.hero h1 {
-			font-size: clamp(2.2rem, 6vw, 4rem);
+			font-size: clamp(1.85rem, 5.5vw, 3.4rem);
 			font-weight: 900;
 			line-height: 1.1;
 			text-transform: uppercase;
@@ -138,6 +154,99 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			font-weight: 500;
 			margin-top: 5px;
 			color: rgba(0,0,0,0.7);
+		}
+
+		/* ─── FECHAMENTO: oferta final ─── */
+		.final-offer {
+			background: linear-gradient(180deg, var(--dark-2) 0%, var(--dark) 100%);
+			color: var(--white);
+			padding: 80px 20px;
+			text-align: center;
+		}
+		.final-offer-inner { max-width: 760px; margin: 0 auto; }
+		.final-offer h2 {
+			font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+			font-weight: 900;
+			line-height: 1.15;
+			text-transform: uppercase;
+			margin-bottom: 18px;
+		}
+		.final-offer h2 .accent { color: var(--orange); }
+		.final-offer .final-offer-desc {
+			font-size: 1.05rem;
+			line-height: 1.6;
+			color: rgba(255,255,255,0.85);
+			margin-bottom: 34px;
+		}
+		.final-offer-price {
+			font-size: clamp(2.2rem, 6vw, 3.4rem);
+			font-weight: 900;
+			color: var(--orange);
+			line-height: 1.1;
+		}
+		.final-offer-installments {
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: rgba(255,255,255,0.9);
+			margin: 6px 0 18px;
+		}
+		.final-offer-perks {
+			font-size: 0.95rem;
+			color: rgba(255,255,255,0.8);
+			margin-bottom: 34px;
+		}
+		.final-offer-guarantee {
+			font-size: 0.9rem;
+			color: rgba(255,255,255,0.75);
+			margin-top: 20px;
+		}
+		@media (max-width: 640px) {
+			.final-offer { padding: 56px 18px; }
+			.final-offer .btn-cta { display: block; padding: 18px 20px; }
+		}
+
+
+		/* ─── CTA PRINCIPAL: botão + preço + garantias ─── */
+		.cta-principal {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 22px;
+			flex-wrap: wrap;
+		}
+		.cta-preco {
+			text-align: left;
+			color: var(--white);
+			font-size: 1.05rem;
+			font-weight: 400;
+			line-height: 1.35;
+		}
+		.cta-garantias {
+			display: flex;
+			justify-content: center;
+			gap: 14px 34px;
+			flex-wrap: wrap;
+			margin-top: 22px;
+			color: rgba(255,255,255,0.88);
+			font-size: 0.92rem;
+			font-weight: 600;
+		}
+		.cta-garantias span {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+		.cta-garantias svg {
+			width: 19px;
+			height: 19px;
+			flex: none;
+			color: var(--orange);
+		}
+		@media (max-width: 640px) {
+			.cta-principal { flex-direction: column; gap: 14px; }
+			.cta-preco { text-align: center; }
+			.cta-garantias { flex-direction: column; align-items: center; gap: 10px; padding: 0 16px; }
+			.cta-garantias span { max-width: 100%; justify-content: center; text-align: center; }
 		}
 
 		/* ─── WHAT IS ──────────────────────────────────── */
@@ -288,10 +397,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		}
 
 		.empathy-label {
-			font-size: 1.6rem;
-			letter-spacing: 0.25em;
-			color: var(--muted);
-			text-transform: uppercase;
+			font-size: clamp(1.4rem, 4vw, 1.9rem);
+			font-weight: 800;
+			line-height: 1.3;
+			color: var(--white);
 			margin-bottom: 40px;
 		}
 
@@ -381,8 +490,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			font-weight: 800;
 			font-size: clamp(0.9rem, 2vw, 1.1rem);
 			color: #000;
-			letter-spacing: 0.15em;
-			text-transform: uppercase;
+			letter-spacing: 0.02em;
 		}
 
 		/* ─── DESCRIPTION ──────────────────────────────── */
@@ -450,6 +558,97 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		}
 
 		.benefit-item p strong { color: var(--white); }
+
+
+		/* ─── MÓDULOS ─────────────────────────────────── */
+		.modules-section {
+			background: var(--dark-2);
+			padding: 70px 20px;
+		}
+		.modules-inner { max-width: 1100px; margin: 0 auto; }
+		.modules-title {
+			font-size: clamp(1.3rem, 3vw, 1.8rem);
+			font-weight: 900;
+			text-align: center;
+			margin-bottom: 12px;
+		}
+		.modules-subtitle {
+			color: var(--muted);
+			text-align: center;
+			font-size: 1rem;
+			line-height: 1.6;
+			margin-bottom: 40px;
+		}
+		.modules-carousel { position: relative; }
+		.modules-track {
+			display: flex;
+			gap: 20px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-behavior: smooth;
+			padding: 4px 2px 10px;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+		}
+		.modules-track::-webkit-scrollbar { display: none; }
+		.module-card {
+			flex: 0 0 calc((100% - 40px) / 3);
+			scroll-snap-align: start;
+			background: var(--dark);
+			border: 1px solid rgba(246, 157, 44, 0.35);
+			border-radius: 16px;
+			overflow: hidden;
+		}
+		.module-card img {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 2 / 3;
+			object-fit: cover;
+		}
+		.modules-arrow {
+			position: absolute;
+			top: 260px;
+			z-index: 2;
+			width: 46px;
+			height: 46px;
+			border-radius: 999px;
+			border: 1px solid rgba(246, 157, 44, 0.55);
+			background: rgba(2, 11, 24, 0.88);
+			color: var(--orange);
+			font-size: 1.7rem;
+			line-height: 1;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.modules-arrow:hover, .modules-arrow:focus-visible { background: var(--orange); color: var(--dark); outline: none; }
+		.modules-arrow-prev { left: -14px; }
+		.modules-arrow-next { right: -14px; }
+		.modules-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+		.modules-dot {
+			width: 9px;
+			height: 9px;
+			border-radius: 999px;
+			border: none;
+			padding: 0;
+			background: rgba(255,255,255,0.28);
+			cursor: pointer;
+		}
+		.modules-dot.is-active { background: var(--orange); width: 26px; }
+		@media (max-width: 900px) {
+			.module-card { flex-basis: calc((100% - 20px) / 2); }
+		}
+		@media (max-width: 768px) {
+			.modules-section { padding: 44px 16px; overflow: hidden; }
+			.modules-subtitle { margin-bottom: 24px; }
+			.modules-track { gap: 14px; }
+			.module-card { flex-basis: 86%; }
+			.modules-arrow { width: 40px; height: 40px; top: 195px; font-size: 1.45rem; }
+			.modules-arrow-prev { left: -6px; }
+			.modules-arrow-next { right: -6px; }
+		}
 
 		/* ─── FAQ ──────────────────────────────────────── */
 		.faq-section {
@@ -524,31 +723,27 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			color: rgba(160,180,200,0.5);
 		}
 
-		/* ─── STICKY CTA (mobile) ──────────────────────── */
-		.sticky-cta {
-			position: fixed;
-			bottom: 0;
-			left: 0;
-			right: 0;
-			background: var(--orange);
-			padding: 15px 20px;
-			text-align: center;
-			z-index: 999;
-			display: none;
-		}
 
-		.sticky-cta a {
-			color: #000;
-			font-weight: 800;
-			font-size: 1rem;
-			text-decoration: none;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-		}
-
+		/* ─── HERO COMPACTO (mobile) ─────────────────────── */
 		@media (max-width: 768px) {
-			.sticky-cta { display: block; }
-			body { padding-bottom: 60px; }
+			.hero { padding-top: 18px; }
+			.hero-course { margin-bottom: 12px; padding: 6px 12px; font-size: 0.66rem; letter-spacing: 0.08em; }
+			.hero h1 { margin-bottom: 12px; }
+			.hero-subtitle { margin-bottom: 16px; }
+			.cta-band { padding: 24px 20px 32px; }
+			.cta-band p { margin-bottom: 14px; }
+			.cta-principal { gap: 10px; }
+			.cta-garantias { margin-top: 14px; }
+		}
+
+		/* ─── ESPAÇOS COMPACTOS (mobile) ─────────────────────── */
+		@media (max-width: 768px) {
+			.proof-section { padding-bottom: 28px; }
+			.empathy-wrap { padding-top: 28px !important; padding-bottom: 16px !important; }
+			.empathy-section { padding-top: 0; padding-bottom: 0; }
+			.big-sim { margin-bottom: 12px; }
+			.desc-section { padding-top: 28px; padding-bottom: 24px; }
+			.benefits-section { padding-top: 24px; }
 		}
 
 		/* ─── AUTHORITY / QUEM ENSINA ─────────────────────── */
@@ -565,11 +760,13 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </head>
 <body>
 
+<div class="faixa-topo">• Oferta por tempo limitado</div>
+
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
-	<div class="hero-logo">ACADEMIA DO SOCORRISTA</div>
-	<h1>RECUPERAÇÃO<br>DE AFOGADOS<br>NA PRÁTICA</h1>
-	<p class="hero-subtitle">A vítima está fora da água. Mas será que ela está realmente salva?</p>
+	<div class="hero-course">Recuperação de Afogados na Prática</div>
+	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
+	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
 		<div id="yt-player"></div>
 	</div>
@@ -617,11 +814,16 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 <!-- ─── CTA 1 ─────────────────────────────────────────── -->
 <section class="cta-band">
-	<p>Conduza as Emergências ATUALIZADO e com TOTAL SEGURANÇA</p>
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">
-		GARANTA SUA VAGA AGORA
-		<small>(Você está a um clique de ficar na frente de 98% dos socorristas)</small>
-	</a>
+	<p>Conduza emergências aquáticas com confiança e técnica atualizada</p>
+	<div class="cta-principal">
+		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">GARANTA SUA VAGA AGORA</a>
+		<div class="cta-preco">R$ 97 à vista<br>ou 12x de R$ 10,03</div>
+	</div>
+	<div class="cta-garantias">
+		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Garantia incondicional de 7 dias</span>
+		<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Acesso imediato</span>
+		<span>🎖️ Ensinado por Bombeiro Militar especialista em salvamento aquático</span>
+	</div>
 </section>
 
 <!-- ─── WHAT IS ───────────────────────────────────────── -->
@@ -653,6 +855,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 				<li>🏊🏽‍♂️ Instrutor de Salvamento Aquático</li>
 				<li>🪢 Instrutor de Salvamento em Altura</li>
 				<li>🎓 Especialista em Urgência, Emergência e APH</li>
+				<li><a href="https://www.instagram.com/hbragaa/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">📷 @hbragaa</a></li>
 			</ul>
 			<p style="color:#334155;line-height:1.8;margin-top:16px;">Quem conduz o curso é o Cb Helber Braga, bombeiro militar e instrutor que vive o salvamento aquático na prática.<br />Aqui não há conteúdo genérico: é um tema só, tratado em profundidade, do panorama e dos protocolos à classificação do afogamento, ao tratamento de cada grau e ao atendimento da PCR com RCP de alta qualidade e DEA.<br />Você aprende o que fazer, por que fazer e em que ordem agir quando a vítima sai da água.</p>
 			<p style="color:#334155;line-height:1.8;margin-top:24px;">A diferença entre um profissional comum e um profissional de referência aparece nos segundos em que todo mundo trava.<br />Quando você domina a conduta certa, o medo dá lugar à precisão.<br />Você deixa de agir no improviso ou na dúvida e passa a assumir o controle da ocorrência com clareza, técnica e liderança. Se você escolheu estar na linha de frente na praia, na piscina, no atendimento pré-hospitalar ou na saúde, elevar o seu nível técnico não é um diferencial no currículo: é a garantia de que, na hora em que uma vida depender das suas mãos, você estará pronto.</p>
@@ -705,49 +908,39 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </section>
 
 <!-- ─── EMPATHY ───────────────────────────────────────── -->
-<section style="background: var(--dark); padding: 70px 20px 35px;">
+<section class="empathy-wrap" style="background: var(--dark); padding: 70px 20px 35px;">
 <div class="empathy-section">
-	<p class="empathy-label">MAS ANTES DE CONTINUAR, ME CONTA SE VOCÊ...</p>
+	<p class="empathy-label">Mas antes de continuar, me conta se você...</p>
 
 	<div class="empathy-cards">
 		<div class="empathy-card">
 			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" />
 			<div class="empathy-card-text">
-				... já viu várias pessoas falando sobre recuperação de afogados, mas se sente confuso em como começar e em quem confiar?
+				... já tirou uma vítima da água e, na hora de agir, bateu a dúvida: o que eu faço primeiro?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando sozinha" />
+			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" />
 			<div class="empathy-card-text">
-				... se sente sozinha, perdida e com falta de um suporte mais próximo que atenda as dúvidas que você tem?
+				... já ficou em dúvida sobre o grau do afogamento — e, com isso, sobre qual conduta seguir a partir dali?
 			</div>
 		</div>
 		<div class="empathy-card">
 			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" />
 			<div class="empathy-card-text">
-				... se sente frustrado e está a ponto de desistir, por não conseguir por prática o que estuda, mesmo já tendo feito algum curso?
+				... já travou na hora de montar ou usar o kit de oxigenoterapia, mesmo já tendo feito algum curso?
 			</div>
 		</div>
 	</div>
 
-	<div class="empathy-questions">
-		<p class="empathy-q-title">EU SEI O QUE VOCÊ ESTA PENSANDO:</p>
-		<p class="empathy-q">"SERÁ QUE ISSO DARIA CERTO PRA MIM?"</p>
-		<p class="empathy-q">"SERÁ QUE EU VOU TER TEMPO?"</p>
-		<p class="empathy-q">"SERÁ QUE VOU LEMBRAR DE TUDO NA HORA DO RESGATE?"</p>
-		<p class="empathy-q">"SERÁ QUE ESSE CURSO REALMENTE FUNCIONA?"</p>
-		<p class="empathy-q">"E SE EU TIVER DÚVIDAS DURANTE O CURSO?"</p>
-	</div>
-
-	<p class="empathy-text" style="margin-top: 50px;">Eu sei exatamente como é sentir essa insegurança, porque já passei por isso.</p>
-	<p class="empathy-text">Mas e se eu te dissesse que você pode aprender a salvar uma vida com segurança, sem precisar de anos de experiência? Seria importante para você?</p>
-	<div class="big-sim">SIM?</div>
+	<p class="empathy-text" style="margin-top: 50px;">Se você atua como guarda-vidas, socorrista ou bombeiro, essa insegurança não é falta de capacidade. É falta de aprofundamento no atendimento ao afogado depois que ele sai da água.</p>
+	<p class="empathy-text">É exatamente isso que este curso organiza, grau a grau, para você pôr em prática com mais segurança no seu atendimento.</p>
 </div>
 </section>
 
 <!-- ─── GOOD NEWS ─────────────────────────────────────── -->
 <div class="good-news">
-	<p>ENTÃO EU TENHO BOAS NOTÍCIAS PARA VOCÊ</p>
+	<p>Então eu tenho boas notícias para você</p>
 </div>
 
 <!-- ─── DESCRIPTION ───────────────────────────────────── -->
@@ -795,6 +988,98 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </div>
 </div>
 
+
+<!-- ─── MÓDULOS ───────────────────────────────────────── -->
+<section class="modules-section">
+	<div class="modules-inner">
+		<h2 class="modules-title">Confira os módulos do Recuperação de Afogados na Prática</h2>
+		<p class="modules-subtitle">38 aulas em vídeo, em 8 módulos, organizadas passo a passo — do primeiro contato com a vítima até a PCR causada por afogamento.</p>
+		<div class="modules-carousel">
+			<button class="modules-arrow modules-arrow-prev" type="button" aria-label="Ver módulos anteriores">&#8249;</button>
+			<div class="modules-track" id="modules-track" aria-label="Módulos do curso">
+			<figure class="module-card">
+				<img src="/images/modulos/comece-por-aqui.svg" alt="Capa do módulo 1: Comece por aqui" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/entendendo-o-problema-do-afogamento.svg" alt="Capa do módulo 2: Entendendo o problema do afogamento" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/principios-preferencias-e-protocolos.svg" alt="Capa do módulo 3: Princípios, preferências e protocolos" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/entendendo-a-fisiopatologia-do-afogamento.svg" alt="Capa do módulo 4: Entendendo a fisiopatologia do afogamento" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/classificacao-dos-afogamentos.svg" alt="Capa do módulo 5: Classificação dos afogamentos" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/equipamentos-tratamento-do-afogado.svg" alt="Capa do módulo 6: Equipamentos utilizados no tratamento do afogado" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/descomplicando-a-recuperacao-de-afogados.svg" alt="Capa do módulo 7: Descomplicando a recuperação de afogados" loading="lazy" width="500" height="750" />
+			</figure>
+			<figure class="module-card">
+				<img src="/images/modulos/a-pcr-causada-por-afogamento.svg" alt="Capa do módulo 8: A PCR causada por afogamento" loading="lazy" width="500" height="750" />
+			</figure>
+			</div>
+			<button class="modules-arrow modules-arrow-next" type="button" aria-label="Ver próximos módulos">&#8250;</button>
+			<div class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></div>
+		</div>
+	</div>
+</section>
+<script is:inline>
+	(function () {
+		var track = document.getElementById('modules-track');
+		var dotsBox = document.getElementById('modules-dots');
+		if (!track || !dotsBox) return;
+		var cards = Array.prototype.slice.call(track.querySelectorAll('.module-card'));
+		var prev = document.querySelector('.modules-arrow-prev');
+		var next = document.querySelector('.modules-arrow-next');
+		function step() {
+			if (!cards.length) return track.clientWidth;
+			var gap = parseFloat(getComputedStyle(track).gap) || 0;
+			return cards[0].getBoundingClientRect().width + gap;
+		}
+		function maxIndex() {
+			var visible = Math.max(1, Math.round(track.clientWidth / step()));
+			return Math.max(0, cards.length - visible);
+		}
+		function currentIndex() {
+			return Math.min(maxIndex(), Math.max(0, Math.round(track.scrollLeft / step())));
+		}
+		function buildDots() {
+			dotsBox.innerHTML = '';
+			for (var i = 0; i <= maxIndex(); i++) {
+				var dot = document.createElement('button');
+				dot.type = 'button';
+				dot.className = 'modules-dot';
+				dot.setAttribute('aria-label', 'Ir para o módulo ' + (i + 1));
+				(function (index) {
+					dot.addEventListener('click', function () {
+						track.scrollTo({ left: index * step(), behavior: 'smooth' });
+					});
+				})(i);
+				dotsBox.appendChild(dot);
+			}
+			updateDots();
+		}
+		function updateDots() {
+			var active = currentIndex();
+			Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+				dot.classList.toggle('is-active', i === active);
+			});
+		}
+		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+		if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+		var ticking = false;
+		track.addEventListener('scroll', function () {
+			if (!ticking) { ticking = true; requestAnimationFrame(function () { updateDots(); ticking = false; }); }
+		}, { passive: true });
+		window.addEventListener('resize', buildDots);
+		buildDots();
+	})();
+</script>
+
 <!-- ─── FAQ ───────────────────────────────────────────── -->
 <div style="background: #FFFFFF; color: #0a1a2e; padding: 70px 20px;">
 <div style="max-width: 800px; margin: 0 auto;">
@@ -831,6 +1116,20 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </div>
 </div>
 
+
+<!-- ─── FECHAMENTO: oferta final ─────────────────────── -->
+<section class="final-offer">
+	<div class="final-offer-inner">
+		<h2>A vítima saiu da água. <span class="accent">Agora é com você.</span></h2>
+		<p class="final-offer-desc">38 aulas em vídeo, em 8 módulos, com o Cb Helber Braga — Bombeiro Militar em Santa Catarina e Instrutor de Salvamento Aquático.</p>
+		<div class="final-offer-price">R$ 97 à vista</div>
+		<div class="final-offer-installments">ou 12x de R$ 10,03</div>
+		<p class="final-offer-perks">Menos de R$ 3 por aula · Acesso por 1 ano · Acesso imediato após a compra</p>
+		<a href={checkoutUrl} target="_blank" rel="noopener noreferrer" class="btn-cta">QUERO ME INSCREVER AGORA</a>
+		<p class="final-offer-guarantee">Garantia incondicional de 7 dias · Pagamento seguro pela Kiwify</p>
+	</div>
+</section>
+
 <!-- ─── FOOTER ────────────────────────────────────────── -->
 <footer class="page-footer">
 	<div class="footer-logo">ACADEMIA DO SOCORRISTA</div>
@@ -843,10 +1142,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<p class="footer-copy">© {new Date().getFullYear()} Academia do Socorrista. Todos os direitos reservados.</p>
 </footer>
 
-<!-- ─── STICKY CTA MOBILE ─────────────────────────────── -->
-<div class="sticky-cta">
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer">🔒 GARANTA SUA VAGA AGORA</a>
-</div>
 
 	<RepasseEtiquetas />
 </body>
