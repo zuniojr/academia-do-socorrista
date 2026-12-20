@@ -530,15 +530,24 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			line-height: 1.6;
 			margin-bottom: 40px;
 		}
-		.modules-grid {
-			display: grid;
-			grid-template-columns: repeat(4, 1fr);
+		.modules-carousel { position: relative; }
+		.modules-track {
+			display: flex;
 			gap: 20px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-behavior: smooth;
+			padding: 4px 2px 10px;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
 		}
+		.modules-track::-webkit-scrollbar { display: none; }
 		.module-card {
+			flex: 0 0 calc((100% - 40px) / 3);
+			scroll-snap-align: start;
 			background: var(--dark);
 			border: 1px solid rgba(246, 157, 44, 0.35);
-			border-radius: 14px;
+			border-radius: 16px;
 			overflow: hidden;
 		}
 		.module-card img {
@@ -549,8 +558,8 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			object-fit: cover;
 		}
 		.module-card figcaption {
-			padding: 14px 14px 16px;
-			font-size: 0.92rem;
+			padding: 16px 16px 18px;
+			font-size: 1.02rem;
 			font-weight: 700;
 			line-height: 1.45;
 			text-align: center;
@@ -558,23 +567,61 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		.module-number {
 			display: block;
 			color: var(--orange);
-			font-size: 0.75rem;
+			font-size: 0.78rem;
 			font-weight: 800;
 			letter-spacing: 0.12em;
 			text-transform: uppercase;
 			margin-bottom: 6px;
 		}
-		.module-lessons { list-style: none; padding: 0 14px 16px; text-align: left; }
-		.module-lessons li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted, #cbd5e1); font-size: 0.82rem; font-weight: 400; line-height: 1.45; overflow-wrap: break-word; }
+		.module-lessons { list-style: none; padding: 0 16px 18px; text-align: left; }
+		.module-lessons li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted, #cbd5e1); font-size: 0.86rem; font-weight: 400; line-height: 1.45; overflow-wrap: break-word; }
 		.module-lessons li::before { content: "▸"; position: absolute; left: 2px; color: var(--orange); font-weight: 800; }
-		.module-count { padding: 0 14px 16px; text-align: center; color: var(--muted, #cbd5e1); font-size: 0.82rem; }
+		.module-count { padding: 0 16px 18px; text-align: center; color: var(--muted, #cbd5e1); font-size: 0.86rem; }
+		.modules-arrow {
+			position: absolute;
+			top: 260px;
+			z-index: 2;
+			width: 46px;
+			height: 46px;
+			border-radius: 999px;
+			border: 1px solid rgba(246, 157, 44, 0.55);
+			background: rgba(2, 11, 24, 0.88);
+			color: var(--orange);
+			font-size: 1.7rem;
+			line-height: 1;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.modules-arrow:hover, .modules-arrow:focus-visible { background: var(--orange); color: var(--dark); outline: none; }
+		.modules-arrow-prev { left: -14px; }
+		.modules-arrow-next { right: -14px; }
+		.modules-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+		.modules-dot {
+			width: 9px;
+			height: 9px;
+			border-radius: 999px;
+			border: none;
+			padding: 0;
+			background: rgba(255,255,255,0.28);
+			cursor: pointer;
+		}
+		.modules-dot.is-active { background: var(--orange); width: 26px; }
+		@media (max-width: 900px) {
+			.module-card { flex-basis: calc((100% - 20px) / 2); }
+		}
 		@media (max-width: 768px) {
-			.modules-section { padding: 44px 16px; }
-			.modules-subtitle { margin-bottom: 28px; }
-			.modules-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-			.module-card figcaption { font-size: 0.85rem; padding: 12px 10px 14px; }
-			.module-lessons { padding: 0 10px 14px; }
-			.module-lessons li { font-size: 0.78rem; padding: 6px 0 6px 16px; }
+			.modules-section { padding: 44px 16px; overflow: hidden; }
+			.modules-subtitle { margin-bottom: 24px; }
+			.modules-track { gap: 14px; }
+			.module-card { flex-basis: 86%; }
+			.module-card figcaption { font-size: 0.98rem; padding: 14px 12px 16px; }
+			.module-lessons { padding: 0 12px 16px; }
+			.module-lessons li { font-size: 0.84rem; padding: 6px 0 6px 16px; }
+			.modules-arrow { width: 40px; height: 40px; top: 195px; font-size: 1.45rem; }
+			.modules-arrow-prev { left: -6px; }
+			.modules-arrow-next { right: -6px; }
 		}
 
 		/* ─── FAQ ──────────────────────────────────────── */
@@ -930,7 +977,9 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<div class="modules-inner">
 		<h2 class="modules-title">Confira os módulos do Recuperação de Afogados na Prática</h2>
 		<p class="modules-subtitle">38 aulas em vídeo, em 8 módulos, organizadas passo a passo — do primeiro contato com a vítima até a PCR causada por afogamento.</p>
-		<div class="modules-grid">
+		<div class="modules-carousel">
+			<button class="modules-arrow modules-arrow-prev" type="button" aria-label="Ver módulos anteriores">&#8249;</button>
+			<div class="modules-track" id="modules-track" aria-label="Módulos do curso">
 			<figure class="module-card">
 				<img src="/images/modulos/comece-por-aqui.svg" alt="Capa do módulo 1: Comece por aqui" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 1</span>Comece por aqui</figcaption>
@@ -1017,9 +1066,64 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 					<li>Troca de socorrista entre os ciclos</li>
 				</ul>
 			</figure>
+			</div>
+			<button class="modules-arrow modules-arrow-next" type="button" aria-label="Ver próximos módulos">&#8250;</button>
+			<div class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></div>
 		</div>
 	</div>
 </section>
+<script is:inline>
+	(function () {
+		var track = document.getElementById('modules-track');
+		var dotsBox = document.getElementById('modules-dots');
+		if (!track || !dotsBox) return;
+		var cards = Array.prototype.slice.call(track.querySelectorAll('.module-card'));
+		var prev = document.querySelector('.modules-arrow-prev');
+		var next = document.querySelector('.modules-arrow-next');
+		function step() {
+			if (!cards.length) return track.clientWidth;
+			var gap = parseFloat(getComputedStyle(track).gap) || 0;
+			return cards[0].getBoundingClientRect().width + gap;
+		}
+		function maxIndex() {
+			var visible = Math.max(1, Math.round(track.clientWidth / step()));
+			return Math.max(0, cards.length - visible);
+		}
+		function currentIndex() {
+			return Math.min(maxIndex(), Math.max(0, Math.round(track.scrollLeft / step())));
+		}
+		function buildDots() {
+			dotsBox.innerHTML = '';
+			for (var i = 0; i <= maxIndex(); i++) {
+				var dot = document.createElement('button');
+				dot.type = 'button';
+				dot.className = 'modules-dot';
+				dot.setAttribute('aria-label', 'Ir para o módulo ' + (i + 1));
+				(function (index) {
+					dot.addEventListener('click', function () {
+						track.scrollTo({ left: index * step(), behavior: 'smooth' });
+					});
+				})(i);
+				dotsBox.appendChild(dot);
+			}
+			updateDots();
+		}
+		function updateDots() {
+			var active = currentIndex();
+			Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+				dot.classList.toggle('is-active', i === active);
+			});
+		}
+		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+		if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+		var ticking = false;
+		track.addEventListener('scroll', function () {
+			if (!ticking) { ticking = true; requestAnimationFrame(function () { updateDots(); ticking = false; }); }
+		}, { passive: true });
+		window.addEventListener('resize', buildDots);
+		buildDots();
+	})();
+</script>
 
 <!-- ─── FAQ ───────────────────────────────────────────── -->
 <div style="background: #FFFFFF; color: #0a1a2e; padding: 70px 20px;">
