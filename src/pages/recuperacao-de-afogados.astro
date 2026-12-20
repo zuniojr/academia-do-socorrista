@@ -583,31 +583,17 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			color: rgba(160,180,200,0.5);
 		}
 
-		/* ─── STICKY CTA (mobile) ──────────────────────── */
-		.sticky-cta {
-			position: fixed;
-			bottom: 0;
-			left: 0;
-			right: 0;
-			background: var(--orange);
-			padding: 15px 20px;
-			text-align: center;
-			z-index: 999;
-			display: none;
-		}
 
-		.sticky-cta a {
-			color: #000;
-			font-weight: 800;
-			font-size: 1rem;
-			text-decoration: none;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-		}
-
+		/* ─── HERO COMPACTO (mobile) ─────────────────────── */
 		@media (max-width: 768px) {
-			.sticky-cta { display: block; }
-			body { padding-bottom: 60px; }
+			.hero { padding-top: 18px; }
+			.hero-logo { margin-bottom: 12px; }
+			.hero h1 { margin-bottom: 12px; }
+			.hero-subtitle { margin-bottom: 16px; }
+			.cta-band { padding: 24px 20px 32px; }
+			.cta-band p { margin-bottom: 14px; }
+			.cta-principal { gap: 10px; }
+			.cta-garantias { margin-top: 14px; }
 		}
 
 		/* ─── AUTHORITY / QUEM ENSINA ─────────────────────── */
@@ -909,10 +895,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<p class="footer-copy">© {new Date().getFullYear()} Academia do Socorrista. Todos os direitos reservados.</p>
 </footer>
 
-<!-- ─── STICKY CTA MOBILE ─────────────────────────────── -->
-<div class="sticky-cta">
-	<a href={checkoutUrl} target="_blank" rel="noopener noreferrer">🔒 GARANTA SUA VAGA AGORA</a>
-</div>
 
 	<RepasseEtiquetas />
 </body>
