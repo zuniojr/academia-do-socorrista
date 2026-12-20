@@ -564,11 +564,17 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			text-transform: uppercase;
 			margin-bottom: 6px;
 		}
+		.module-lessons { list-style: none; padding: 0 14px 16px; text-align: left; }
+		.module-lessons li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted, #cbd5e1); font-size: 0.82rem; font-weight: 400; line-height: 1.45; overflow-wrap: break-word; }
+		.module-lessons li::before { content: "▸"; position: absolute; left: 2px; color: var(--orange); font-weight: 800; }
+		.module-count { padding: 0 14px 16px; text-align: center; color: var(--muted, #cbd5e1); font-size: 0.82rem; }
 		@media (max-width: 768px) {
 			.modules-section { padding: 44px 16px; }
 			.modules-subtitle { margin-bottom: 28px; }
 			.modules-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
 			.module-card figcaption { font-size: 0.85rem; padding: 12px 10px 14px; }
+			.module-lessons { padding: 0 10px 14px; }
+			.module-lessons li { font-size: 0.78rem; padding: 6px 0 6px 16px; }
 		}
 
 		/* ─── FAQ ──────────────────────────────────────── */
@@ -923,39 +929,91 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <section class="modules-section">
 	<div class="modules-inner">
 		<h2 class="modules-title">Confira os módulos do Recuperação de Afogados na Prática</h2>
-		<p class="modules-subtitle">25 aulas em vídeo, organizadas passo a passo — do primeiro contato com a vítima até a PCR causada por afogamento.</p>
+		<p class="modules-subtitle">38 aulas em vídeo, em 8 módulos, organizadas passo a passo — do primeiro contato com a vítima até a PCR causada por afogamento.</p>
 		<div class="modules-grid">
 			<figure class="module-card">
 				<img src="/images/modulos/comece-por-aqui.svg" alt="Capa do módulo 1: Comece por aqui" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 1</span>Comece por aqui</figcaption>
+				<p class="module-count">1 aula</p>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/entendendo-o-problema-do-afogamento.svg" alt="Capa do módulo 2: Entendendo o problema do afogamento" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 2</span>Entendendo o problema do afogamento</figcaption>
+				<ul class="module-lessons">
+					<li>Panorama atual do afogamento no mundo</li>
+					<li>OMS - Organização Mundial da Saúde</li>
+					<li>SOBRASA - Sociedade Brasileira de Salvamento Aquático</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/principios-preferencias-e-protocolos.svg" alt="Capa do módulo 3: Princípios, preferências e protocolos" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 3</span>Princípios, preferências e protocolos</figcaption>
+				<figcaption><span class="module-number">Módulo 3</span>Protocolos utilizados</figcaption>
+				<ul class="module-lessons">
+					<li>Princípios, preferências e protocolos</li>
+					<li>ILCOR - Comitê de Ligação Internacional para Ressuscitação</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/entendendo-a-fisiopatologia-do-afogamento.svg" alt="Capa do módulo 4: Entendendo a fisiopatologia do afogamento" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 4</span>Entendendo a fisiopatologia do afogamento</figcaption>
+				<figcaption><span class="module-number">Módulo 4</span>A fisiopatologia do afogamento</figcaption>
+				<ul class="module-lessons">
+					<li>O conceito de afogamento</li>
+					<li>Anatomia do corpo humano</li>
+					<li>A reação do corpo ao processo de afogamento</li>
+					<li>Reagindo a afogamentos 1</li>
+					<li>Reagindo a afogamentos 2</li>
+					<li>Reagindo a afogamentos 3</li>
+					<li>Reagindo a afogamentos 4</li>
+					<li>Reagindo a afogamentos 5</li>
+					<li>Descomplicando a fisiopatologia do afogamento</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/classificacao-dos-afogamentos.svg" alt="Capa do módulo 5: Classificação dos afogamentos" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 5</span>Classificação dos afogamentos</figcaption>
+				<figcaption><span class="module-number">Módulo 5</span>Classificação do afogamento</figcaption>
+				<ul class="module-lessons">
+					<li>A classificação de afogamento</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/equipamentos-tratamento-do-afogado.svg" alt="Capa do módulo 6: Equipamentos utilizados no tratamento do afogado" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 6</span>Equipamentos utilizados no tratamento do afogado</figcaption>
+				<ul class="module-lessons">
+					<li>Equipamentos de oxigenoterapia</li>
+					<li>Conhecendo os equipamentos em detalhes</li>
+					<li>Máscaras de oxigenoterapia</li>
+					<li>Montagem do kit de oxigenoterapia</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/descomplicando-a-recuperacao-de-afogados.svg" alt="Capa do módulo 7: Descomplicando a recuperação de afogados" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 7</span>Descomplicando a recuperação de afogados</figcaption>
+				<ul class="module-lessons">
+					<li>Entendendo o tratamento do afogado</li>
+					<li>Por que lateralizar para o lado direito?</li>
+					<li>Tratamento do grau 1 e do grau 2</li>
+					<li>Tratamento do grau 1 e do grau 2 - NA PRÁTICA</li>
+					<li>Tratamento do grau 3 e do grau 4</li>
+					<li>Tratamento do grau 3 e do grau 4 - NA PRÁTICA</li>
+					<li>Tratamento do grau 5</li>
+					<li>Tratamento do grau 5 - NA PRÁTICA</li>
+					<li>Tratamento do grau 6</li>
+					<li>Tratamento do grau 6 - NA PRÁTICA</li>
+				</ul>
 			</figure>
 			<figure class="module-card">
 				<img src="/images/modulos/a-pcr-causada-por-afogamento.svg" alt="Capa do módulo 8: A PCR causada por afogamento" loading="lazy" width="250" height="375" />
 				<figcaption><span class="module-number">Módulo 8</span>A PCR causada por afogamento</figcaption>
+				<ul class="module-lessons">
+					<li>Parada cardiorrespiratória por afogamento</li>
+					<li>Como realizar uma RCP de alta qualidade?</li>
+					<li>A utilização do desfibrilador no afogamento (DEA)</li>
+					<li>Ressuscitação cardiopulmonar - RCP</li>
+					<li>Como fazer uma RCP de alta qualidade na prática</li>
+					<li>Detalhando a ventilação artificial</li>
+					<li>RCP adulto x pediátrico x lactentes</li>
+					<li>Troca de socorrista entre os ciclos</li>
+				</ul>
 			</figure>
 		</div>
 	</div>
