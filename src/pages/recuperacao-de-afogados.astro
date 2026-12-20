@@ -557,26 +557,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			aspect-ratio: 2 / 3;
 			object-fit: cover;
 		}
-		.module-card figcaption {
-			padding: 16px 16px 18px;
-			font-size: 1.02rem;
-			font-weight: 700;
-			line-height: 1.45;
-			text-align: center;
-		}
-		.module-number {
-			display: block;
-			color: var(--orange);
-			font-size: 0.78rem;
-			font-weight: 800;
-			letter-spacing: 0.12em;
-			text-transform: uppercase;
-			margin-bottom: 6px;
-		}
-		.module-lessons { list-style: none; padding: 0 16px 18px; text-align: left; }
-		.module-lessons li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted, #cbd5e1); font-size: 0.86rem; font-weight: 400; line-height: 1.45; overflow-wrap: break-word; }
-		.module-lessons li::before { content: "▸"; position: absolute; left: 2px; color: var(--orange); font-weight: 800; }
-		.module-count { padding: 0 16px 18px; text-align: center; color: var(--muted, #cbd5e1); font-size: 0.86rem; }
 		.modules-arrow {
 			position: absolute;
 			top: 260px;
@@ -616,9 +596,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			.modules-subtitle { margin-bottom: 24px; }
 			.modules-track { gap: 14px; }
 			.module-card { flex-basis: 86%; }
-			.module-card figcaption { font-size: 0.98rem; padding: 14px 12px 16px; }
-			.module-lessons { padding: 0 12px 16px; }
-			.module-lessons li { font-size: 0.84rem; padding: 6px 0 6px 16px; }
 			.modules-arrow { width: 40px; height: 40px; top: 195px; font-size: 1.45rem; }
 			.modules-arrow-prev { left: -6px; }
 			.modules-arrow-next { right: -6px; }
@@ -981,90 +958,28 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			<button class="modules-arrow modules-arrow-prev" type="button" aria-label="Ver módulos anteriores">&#8249;</button>
 			<div class="modules-track" id="modules-track" aria-label="Módulos do curso">
 			<figure class="module-card">
-				<img src="/images/modulos/comece-por-aqui.svg" alt="Capa do módulo 1: Comece por aqui" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 1</span>Comece por aqui</figcaption>
-				<ul class="module-lessons">
-					<li>Explicação geral do problema e de como aproveitar melhor o curso</li>
-				</ul>
+				<img src="/images/modulos/comece-por-aqui.svg" alt="Capa do módulo 1: Comece por aqui" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/entendendo-o-problema-do-afogamento.svg" alt="Capa do módulo 2: Entendendo o problema do afogamento" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 2</span>Entendendo o problema do afogamento</figcaption>
-				<ul class="module-lessons">
-					<li>Panorama atual do afogamento no mundo</li>
-					<li>OMS - Organização Mundial da Saúde</li>
-					<li>SOBRASA - Sociedade Brasileira de Salvamento Aquático</li>
-				</ul>
+				<img src="/images/modulos/entendendo-o-problema-do-afogamento.svg" alt="Capa do módulo 2: Entendendo o problema do afogamento" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/principios-preferencias-e-protocolos.svg" alt="Capa do módulo 3: Princípios, preferências e protocolos" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 3</span>Protocolos utilizados</figcaption>
-				<ul class="module-lessons">
-					<li>Princípios, preferências e protocolos</li>
-					<li>ILCOR - Comitê de Ligação Internacional para Ressuscitação</li>
-				</ul>
+				<img src="/images/modulos/principios-preferencias-e-protocolos.svg" alt="Capa do módulo 3: Princípios, preferências e protocolos" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/entendendo-a-fisiopatologia-do-afogamento.svg" alt="Capa do módulo 4: Entendendo a fisiopatologia do afogamento" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 4</span>A fisiopatologia do afogamento</figcaption>
-				<ul class="module-lessons">
-					<li>O conceito de afogamento</li>
-					<li>Anatomia do corpo humano</li>
-					<li>A reação do corpo ao processo de afogamento</li>
-					<li>Reagindo a afogamentos 1</li>
-					<li>Reagindo a afogamentos 2</li>
-					<li>Reagindo a afogamentos 3</li>
-					<li>Reagindo a afogamentos 4</li>
-					<li>Reagindo a afogamentos 5</li>
-					<li>Descomplicando a fisiopatologia do afogamento</li>
-				</ul>
+				<img src="/images/modulos/entendendo-a-fisiopatologia-do-afogamento.svg" alt="Capa do módulo 4: Entendendo a fisiopatologia do afogamento" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/classificacao-dos-afogamentos.svg" alt="Capa do módulo 5: Classificação dos afogamentos" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 5</span>Classificação do afogamento</figcaption>
-				<ul class="module-lessons">
-					<li>A classificação de afogamento</li>
-				</ul>
+				<img src="/images/modulos/classificacao-dos-afogamentos.svg" alt="Capa do módulo 5: Classificação dos afogamentos" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/equipamentos-tratamento-do-afogado.svg" alt="Capa do módulo 6: Equipamentos utilizados no tratamento do afogado" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 6</span>Equipamentos utilizados no tratamento do afogado</figcaption>
-				<ul class="module-lessons">
-					<li>Equipamentos de oxigenoterapia</li>
-					<li>Conhecendo os equipamentos em detalhes</li>
-					<li>Máscaras de oxigenoterapia</li>
-					<li>Montagem do kit de oxigenoterapia</li>
-				</ul>
+				<img src="/images/modulos/equipamentos-tratamento-do-afogado.svg" alt="Capa do módulo 6: Equipamentos utilizados no tratamento do afogado" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/descomplicando-a-recuperacao-de-afogados.svg" alt="Capa do módulo 7: Descomplicando a recuperação de afogados" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 7</span>Descomplicando a recuperação de afogados</figcaption>
-				<ul class="module-lessons">
-					<li>Entendendo o tratamento do afogado</li>
-					<li>Por que lateralizar para o lado direito?</li>
-					<li>Tratamento do grau 1 e do grau 2</li>
-					<li>Tratamento do grau 1 e do grau 2 - NA PRÁTICA</li>
-					<li>Tratamento do grau 3 e do grau 4</li>
-					<li>Tratamento do grau 3 e do grau 4 - NA PRÁTICA</li>
-					<li>Tratamento do grau 5</li>
-					<li>Tratamento do grau 5 - NA PRÁTICA</li>
-					<li>Tratamento do grau 6</li>
-					<li>Tratamento do grau 6 - NA PRÁTICA</li>
-				</ul>
+				<img src="/images/modulos/descomplicando-a-recuperacao-de-afogados.svg" alt="Capa do módulo 7: Descomplicando a recuperação de afogados" loading="lazy" width="500" height="750" />
 			</figure>
 			<figure class="module-card">
-				<img src="/images/modulos/a-pcr-causada-por-afogamento.svg" alt="Capa do módulo 8: A PCR causada por afogamento" loading="lazy" width="250" height="375" />
-				<figcaption><span class="module-number">Módulo 8</span>A PCR causada por afogamento</figcaption>
-				<ul class="module-lessons">
-					<li>Parada cardiorrespiratória por afogamento</li>
-					<li>Como realizar uma RCP de alta qualidade?</li>
-					<li>A utilização do desfibrilador no afogamento (DEA)</li>
-					<li>Ressuscitação cardiopulmonar - RCP</li>
-					<li>Como fazer uma RCP de alta qualidade na prática</li>
-					<li>Detalhando a ventilação artificial</li>
-					<li>RCP adulto x pediátrico x lactentes</li>
-					<li>Troca de socorrista entre os ciclos</li>
-				</ul>
+				<img src="/images/modulos/a-pcr-causada-por-afogamento.svg" alt="Capa do módulo 8: A PCR causada por afogamento" loading="lazy" width="500" height="750" />
 			</figure>
 			</div>
 			<button class="modules-arrow modules-arrow-next" type="button" aria-label="Ver próximos módulos">&#8250;</button>
