@@ -409,10 +409,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		}
 
 		.empathy-label {
-			font-size: 1.6rem;
-			letter-spacing: 0.25em;
-			color: var(--muted);
-			text-transform: uppercase;
+			font-size: clamp(1.4rem, 4vw, 1.9rem);
+			font-weight: 800;
+			line-height: 1.3;
+			color: var(--white);
 			margin-bottom: 40px;
 		}
 
@@ -502,8 +502,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			font-weight: 800;
 			font-size: clamp(0.9rem, 2vw, 1.1rem);
 			color: #000;
-			letter-spacing: 0.15em;
-			text-transform: uppercase;
+			letter-spacing: 0.02em;
 		}
 
 		/* ─── DESCRIPTION ──────────────────────────────── */
@@ -925,47 +924,37 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <!-- ─── EMPATHY ───────────────────────────────────────── -->
 <section class="empathy-wrap" style="background: var(--dark); padding: 70px 20px 35px;">
 <div class="empathy-section">
-	<p class="empathy-label">MAS ANTES DE CONTINUAR, ME CONTA SE VOCÊ...</p>
+	<p class="empathy-label">Mas antes de continuar, me conta se você...</p>
 
 	<div class="empathy-cards">
 		<div class="empathy-card">
 			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" />
 			<div class="empathy-card-text">
-				... já viu várias pessoas falando sobre recuperação de afogados, mas se sente confuso em como começar e em quem confiar?
+				... já tirou uma vítima da água e, na hora de agir, bateu a dúvida: o que eu faço primeiro?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando sozinha" />
+			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" />
 			<div class="empathy-card-text">
-				... se sente sozinha, perdida e com falta de um suporte mais próximo que atenda as dúvidas que você tem?
+				... já ficou em dúvida sobre o grau do afogamento — e, com isso, sobre qual conduta seguir a partir dali?
 			</div>
 		</div>
 		<div class="empathy-card">
 			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" />
 			<div class="empathy-card-text">
-				... se sente frustrado e está a ponto de desistir, por não conseguir por prática o que estuda, mesmo já tendo feito algum curso?
+				... já travou na hora de montar ou usar o kit de oxigenoterapia, mesmo já tendo feito algum curso?
 			</div>
 		</div>
 	</div>
 
-	<div class="empathy-questions">
-		<p class="empathy-q-title">EU SEI O QUE VOCÊ ESTA PENSANDO:</p>
-		<p class="empathy-q">"SERÁ QUE ISSO DARIA CERTO PRA MIM?"</p>
-		<p class="empathy-q">"SERÁ QUE EU VOU TER TEMPO?"</p>
-		<p class="empathy-q">"SERÁ QUE VOU LEMBRAR DE TUDO NA HORA DO RESGATE?"</p>
-		<p class="empathy-q">"SERÁ QUE ESSE CURSO REALMENTE FUNCIONA?"</p>
-		<p class="empathy-q">"E SE EU TIVER DÚVIDAS DURANTE O CURSO?"</p>
-	</div>
-
-	<p class="empathy-text" style="margin-top: 50px;">Eu sei exatamente como é sentir essa insegurança, porque já passei por isso.</p>
-	<p class="empathy-text">Mas e se eu te dissesse que você pode aprender a salvar uma vida com segurança, sem precisar de anos de experiência? Seria importante para você?</p>
-	<div class="big-sim">SIM?</div>
+	<p class="empathy-text" style="margin-top: 50px;">Se você atua como guarda-vidas, socorrista ou bombeiro, essa insegurança não é falta de capacidade. É falta de aprofundamento no atendimento ao afogado depois que ele sai da água.</p>
+	<p class="empathy-text">É exatamente isso que este curso organiza, grau a grau, para você pôr em prática com mais segurança no seu atendimento.</p>
 </div>
 </section>
 
 <!-- ─── GOOD NEWS ─────────────────────────────────────── -->
 <div class="good-news">
-	<p>ENTÃO EU TENHO BOAS NOTÍCIAS PARA VOCÊ</p>
+	<p>Então eu tenho boas notícias para você</p>
 </div>
 
 <!-- ─── DESCRIPTION ───────────────────────────────────── -->
