@@ -4,6 +4,7 @@ const description = "A vítima está fora da água. Mas será que ela está real
 const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP?afid=4aXSSSc2&src=recuperacao-de-afogados-na-pratica&utm_source=academia-site&utm_medium=landing&utm_campaign=curso-afogados";
 const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20de%20Recupera%C3%A7%C3%A3o%20de%20Afogados";
 import Analytics from '@vercel/analytics/astro';
+import MetaPixel from '../components/MetaPixel.astro';
 ---
 
 <!DOCTYPE html>
@@ -559,6 +560,7 @@ import Analytics from '@vercel/analytics/astro';
 		@media(max-width:700px){.authority{flex-direction:column;text-align:center}.authority img{width:220px;height:220px}}
 	</style>
 	<Analytics />
+	<MetaPixel />
 </head>
 <body>
 
