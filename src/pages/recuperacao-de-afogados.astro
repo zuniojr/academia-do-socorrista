@@ -40,6 +40,20 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			color: var(--white);
 		}
 
+		/* ─── FAIXA TOPO ────────────────────────────────── */
+		.faixa-topo {
+			background-color: #c62828;
+			color: #FFFFFF;
+			text-align: center;
+			font-weight: 700;
+			font-size: clamp(0.8rem, 3.5vw, 1rem);
+			line-height: 1.35;
+			padding: 10px 16px;
+			width: 100%;
+			max-width: 100%;
+			overflow-wrap: break-word;
+		}
+
 		/* ─── HERO ──────────────────────────────────────── */
 		.hero {
 			text-align: center;
@@ -565,6 +579,8 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<MetaPixel />
 </head>
 <body>
+
+<div class="faixa-topo">• Oferta por tempo limitado: bônus inclusos apenas neste link</div>
 
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
