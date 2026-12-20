@@ -61,17 +61,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			background: linear-gradient(180deg, #020b18 0%, #0a1530 100%);
 		}
 
-		.hero-logo {
-			font-size: clamp(0.38rem, 2.8vw, 0.7rem);
-			letter-spacing: clamp(0.04em, 0.4vw, 0.1em);
-			color: var(--muted);
-			text-transform: uppercase;
-			margin-bottom: 20px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			max-width: 100%;
-		}
 
 		.hero-course {
 			display: inline-block;
@@ -739,7 +728,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		/* ─── HERO COMPACTO (mobile) ─────────────────────── */
 		@media (max-width: 768px) {
 			.hero { padding-top: 18px; }
-			.hero-logo { margin-bottom: 12px; }
 			.hero-course { margin-bottom: 12px; padding: 6px 12px; font-size: 0.66rem; letter-spacing: 0.08em; }
 			.hero h1 { margin-bottom: 12px; }
 			.hero-subtitle { margin-bottom: 16px; }
@@ -777,8 +765,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
-	<div class="hero-logo">ACADEMIA DO SOCORRISTA</div>
-	<div class="hero-course">Curso Recuperação de Afogados na Prática</div>
+	<div class="hero-course">Recuperação de Afogados na Prática</div>
 	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
 	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
