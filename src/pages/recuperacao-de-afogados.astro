@@ -4,7 +4,6 @@ const description = "A vítima está fora da água. Mas será que ela está real
 const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP?afid=4aXSSSc2&src=recuperacao-de-afogados-na-pratica&utm_source=academia-site&utm_medium=landing&utm_campaign=curso-afogados";
 const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20de%20Recupera%C3%A7%C3%A3o%20de%20Afogados";
 import Analytics from '@vercel/analytics/astro';
-import MetaPixel from '../components/MetaPixel.astro';
 import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 ---
 
@@ -21,7 +20,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=optional" rel="stylesheet" /></noscript>
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -107,9 +109,41 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			border: none;
 		}
 
-		.video-wrapper #yt-player {
+		.yt-facade {
+			position: relative;
+			display: block;
 			width: 100%;
 			height: 100%;
+			background: #000;
+			cursor: pointer;
+		}
+
+		.yt-facade img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.yt-play-btn {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 68px;
+			height: 48px;
+			padding: 0;
+			border: none;
+			background: transparent;
+			cursor: pointer;
+			transition: transform 0.2s ease, opacity 0.2s ease;
+			opacity: 0.92;
+		}
+
+		.yt-facade:hover .yt-play-btn,
+		.yt-facade:focus-visible .yt-play-btn {
+			transform: translate(-50%, -50%) scale(1.08);
+			opacity: 1;
 		}
 
 		/* ─── CTA BAND ──────────────────────────────────── */
@@ -721,7 +755,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 		.footer-copy {
 			font-size: 0.8rem;
-			color: rgba(160,180,200,0.5);
+			color: rgba(160,180,200,0.85);
 		}
 
 
@@ -757,11 +791,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		@media(max-width:700px){.authority{flex-direction:column;text-align:center}.authority img{width:220px;height:220px}}
 	</style>
 	<Analytics />
-	<MetaPixel />
 </head>
 <body>
-
-<div class="faixa-topo">• Oferta por tempo limitado</div>
+<main>
+<div class="faixa-topo">🎁 Presente de Natal para você</div>
 
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
@@ -769,47 +802,38 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
 	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
-		<div id="yt-player"></div>
+		<div class="yt-facade" id="yt-facade">
+			<img
+				src="/images/video-thumb-afogados.avif"
+				srcset="/images/video-thumb-afogados-sm.avif 480w, /images/video-thumb-afogados.avif 800w"
+				sizes="(max-width: 600px) 100vw, 800px"
+				alt="Vídeo de apresentação do curso Recuperação de Afogados na Prática"
+				width="800"
+				height="450"
+				loading="eager"
+				fetchpriority="high"
+			/>
+			<button type="button" class="yt-play-btn" aria-label="Reproduzir vídeo de apresentação do curso Recuperação de Afogados na Prática">
+				<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
+					<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
+					<path d="M 45,24 27,14 27,34" fill="#fff"/>
+				</svg>
+			</button>
+		</div>
 	</div>
 	<script is:inline>
-		var tag = document.createElement('script');
-		tag.src = "https://www.youtube.com/iframe_api";
-		var firstScriptTag = document.getElementsByTagName('script')[0];
-		firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-		function disableCaptions(p) {
-			try {
-				p.setOption('captions', 'track', {});
-				p.unloadModule('captions');
-			} catch(e) {}
-		}
-
-		var player;
-		window.onYouTubeIframeAPIReady = function() {
-			player = new YT.Player('yt-player', {
-				videoId: 'Y899_4FUS-U',
-				width: '100%',
-				height: '100%',
-				playerVars: {
-					'rel': 0,
-					'cc_load_policy': 0,
-					'cc_lang_pref': 'none'
-				},
-				events: {
-					'onReady': function(event) {
-						disableCaptions(event.target);
-					},
-					'onApiChange': function(event) {
-						disableCaptions(event.target);
-					},
-					'onStateChange': function(event) {
-						if (event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.BUFFERING) {
-							disableCaptions(event.target);
-						}
-					}
-				}
+		(function () {
+			var box = document.getElementById('yt-facade');
+			if (!box) return;
+			box.addEventListener('click', function () {
+				var iframe = document.createElement('iframe');
+				iframe.src = 'https://www.youtube-nocookie.com/embed/Y899_4FUS-U?autoplay=1&rel=0&cc_load_policy=0&cc_lang_pref=none';
+				iframe.title = 'Recuperação de Afogados na Prática';
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+				iframe.allowFullscreen = true;
+				box.replaceWith(iframe);
 			});
-		};
+		})();
 	</script>
 </section>
 
@@ -848,7 +872,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <section class="authority-section">
 	<h2 class="section-title authority-title">Quem Ensina</h2>
 	<div class="authority">
-		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" />
+		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" width="260" height="260" loading="lazy" decoding="async" />
 		<div>
 			<h3>Helber Braga</h3>
 			<ul>
@@ -874,7 +898,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Sou guarda-vidas há 4 anos, mas confesso que nunca tinha visto um curso tão prático e direto como esse. As técnicas ensinadas fazem toda a diferença na recuperação de afogados. Se todos os profissionais da área tivessem esse conhecimento, poderíamos evitar muitas mortes!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/bruno-oliveira.avif" alt="Bruno Oliveira" class="featured-photo" />
+				<img src="/images/bruno-oliveira-thumb.avif" alt="Bruno Oliveira" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Bruno Oliveira</div>
 					<div class="author-role">GUARDA-VIDAS</div>
@@ -885,7 +909,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Aprendi a lidar com o estresse do momento e a tomar decisões mais rápidas e seguras. Esse curso vale cada centavo!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/fernanda-miller.avif" alt="Fernanda Miller" class="featured-photo" />
+				<img src="/images/fernanda-miller-thumb.avif" alt="Fernanda Miller" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Fernanda Miller</div>
 					<div class="author-role">GUARDA-VIDAS</div>
@@ -896,7 +920,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Como professora de natação, sempre ensinei meus alunos a nadar com segurança, mas nunca me senti 100% preparada para lidar com uma emergência real. Depois de fazer o curso 'Recuperação de Afogados na Prática', minha visão mudou completamente! Hoje, sei exatamente como agir se um aluno sofrer um afogamento, e isso me dá muito mais confiança dentro da piscina. Recomendo para todos os profissionais da área!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/maria-clara.avif" alt="Maria Clara" class="featured-photo" />
+				<img src="/images/maria-clara-thumb.avif" alt="Maria Clara" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Maria Clara</div>
 					<div class="author-role">PROFESSORA DE NATAÇÃO</div>
@@ -915,19 +939,19 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 	<div class="empathy-cards">
 		<div class="empathy-card">
-			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" />
+			<img src="/images/empathy-new-1-sm.avif" alt="Pessoa confusa e preocupada" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já tirou uma vítima da água e, na hora de agir, bateu a dúvida: o que eu faço primeiro?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" />
+			<img src="/images/empathy-new-2-sm.avif" alt="Pessoa estudando" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já ficou em dúvida sobre o grau do afogamento — e, com isso, sobre qual conduta seguir a partir dali?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" />
+			<img src="/images/empathy-new-3-sm.avif" alt="Pessoa frustrada" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já travou na hora de montar ou usar o kit de oxigenoterapia, mesmo já tendo feito algum curso?
 			</div>
@@ -1024,7 +1048,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			</figure>
 			</div>
 			<button class="modules-arrow modules-arrow-next" type="button" aria-label="Ver próximos módulos">&#8250;</button>
-			<div class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></div>
+			<nav class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></nav>
 		</div>
 	</div>
 </section>
@@ -1036,48 +1060,66 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		var cards = Array.prototype.slice.call(track.querySelectorAll('.module-card'));
 		var prev = document.querySelector('.modules-arrow-prev');
 		var next = document.querySelector('.modules-arrow-next');
-		function step() {
-			if (!cards.length) return track.clientWidth;
+		function metrics() {
+			if (!cards.length) return { step: track.clientWidth, max: 0 };
+			var cardW = cards[0].offsetWidth;
 			var gap = parseFloat(getComputedStyle(track).gap) || 0;
-			return cards[0].getBoundingClientRect().width + gap;
+			var stepW = cardW + gap;
+			var visible = Math.max(1, Math.round(track.clientWidth / stepW));
+			return { step: stepW, max: Math.max(0, cards.length - visible) };
 		}
-		function maxIndex() {
-			var visible = Math.max(1, Math.round(track.clientWidth / step()));
-			return Math.max(0, cards.length - visible);
-		}
-		function currentIndex() {
-			return Math.min(maxIndex(), Math.max(0, Math.round(track.scrollLeft / step())));
+		var cached = null;
+		function getMetrics() {
+			if (!cached) cached = metrics();
+			return cached;
 		}
 		function buildDots() {
-			dotsBox.innerHTML = '';
-			for (var i = 0; i <= maxIndex(); i++) {
+			cached = metrics();
+			var frag = document.createDocumentFragment();
+			for (var i = 0; i <= cached.max; i++) {
 				var dot = document.createElement('button');
 				dot.type = 'button';
 				dot.className = 'modules-dot';
 				dot.setAttribute('aria-label', 'Ir para o módulo ' + (i + 1));
 				(function (index) {
 					dot.addEventListener('click', function () {
-						track.scrollTo({ left: index * step(), behavior: 'smooth' });
+						track.scrollTo({ left: index * getMetrics().step, behavior: 'smooth' });
 					});
 				})(i);
-				dotsBox.appendChild(dot);
+				frag.appendChild(dot);
 			}
+			dotsBox.replaceChildren(frag);
 			updateDots();
 		}
 		function updateDots() {
-			var active = currentIndex();
+			var m = getMetrics();
+			var active = Math.min(m.max, Math.max(0, Math.round(track.scrollLeft / m.step)));
 			Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
 				dot.classList.toggle('is-active', i === active);
 			});
 		}
-		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-		if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -getMetrics().step, behavior: 'smooth' }); });
+		if (next) next.addEventListener('click', function () { track.scrollBy({ left: getMetrics().step, behavior: 'smooth' }); });
 		var ticking = false;
 		track.addEventListener('scroll', function () {
 			if (!ticking) { ticking = true; requestAnimationFrame(function () { updateDots(); ticking = false; }); }
 		}, { passive: true });
-		window.addEventListener('resize', buildDots);
-		buildDots();
+		var resizeTimer;
+		window.addEventListener('resize', function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(function () { requestAnimationFrame(buildDots); }, 150);
+		}, { passive: true });
+		if ('IntersectionObserver' in window) {
+			var obs = new IntersectionObserver(function (entries) {
+				if (entries[0] && entries[0].isIntersecting) {
+					obs.disconnect();
+					buildDots();
+				}
+			}, { rootMargin: '400px' });
+			obs.observe(track);
+		} else {
+			window.addEventListener('load', buildDots, { once: true });
+		}
 	})();
 </script>
 
@@ -1130,6 +1172,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<p class="final-offer-guarantee">Garantia incondicional de 7 dias · Pagamento seguro pela Kiwify</p>
 	</div>
 </section>
+</main>
 
 <!-- ─── FOOTER ────────────────────────────────────────── -->
 <footer class="page-footer">
@@ -1145,6 +1188,22 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 
 	<RepasseEtiquetas />
+	<script is:inline>
+		window.addEventListener('load', function () {
+			setTimeout(function () {
+				!function(f,b,e,v,n,t,s)
+				{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+				n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+				if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+				n.queue=[];t=b.createElement(e);t.async=!0;
+				t.src=v;s=b.getElementsByTagName(e)[0];
+				s.parentNode.insertBefore(t,s)}(window, document,'script',
+				'https://connect.facebook.net/en_US/fbevents.js');
+				fbq('init', '1343563476666413');
+				fbq('track', 'PageView');
+			}, 2500);
+		}, { once: true });
+	</script>
 </body>
 </html>
 
