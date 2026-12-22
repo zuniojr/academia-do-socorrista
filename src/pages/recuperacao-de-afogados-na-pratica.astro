@@ -20,7 +20,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" /></noscript>
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -106,9 +109,39 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			border: none;
 		}
 
-		.video-wrapper #yt-player {
+		.yt-facade {
+			position: relative;
+			display: block;
 			width: 100%;
 			height: 100%;
+			padding: 0;
+			border: none;
+			background: #000;
+			cursor: pointer;
+		}
+
+		.yt-facade img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.yt-play-btn {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 68px;
+			height: 48px;
+			transition: transform 0.2s ease, opacity 0.2s ease;
+			opacity: 0.92;
+		}
+
+		.yt-facade:hover .yt-play-btn,
+		.yt-facade:focus-visible .yt-play-btn {
+			transform: translate(-50%, -50%) scale(1.08);
+			opacity: 1;
 		}
 
 		/* ─── CTA BAND ──────────────────────────────────── */
@@ -720,7 +753,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 		.footer-copy {
 			font-size: 0.8rem;
-			color: rgba(160,180,200,0.5);
+			color: rgba(160,180,200,0.85);
 		}
 
 
@@ -768,47 +801,36 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
 	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
-		<div id="yt-player"></div>
+		<button type="button" class="yt-facade" id="yt-facade" aria-label="Reproduzir vídeo de apresentação do curso Recuperação de Afogados na Prática">
+			<img
+				src="/images/video-thumb-afogados.avif"
+				alt="Vídeo de apresentação do curso Recuperação de Afogados na Prática"
+				width="800"
+				height="450"
+				fetchpriority="high"
+				decoding="async"
+			/>
+			<span class="yt-play-btn" aria-hidden="true">
+				<svg viewBox="0 0 68 48" width="68" height="48">
+					<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
+					<path d="M 45,24 27,14 27,34" fill="#fff"/>
+				</svg>
+			</span>
+		</button>
 	</div>
 	<script is:inline>
-		var tag = document.createElement('script');
-		tag.src = "https://www.youtube.com/iframe_api";
-		var firstScriptTag = document.getElementsByTagName('script')[0];
-		firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-		function disableCaptions(p) {
-			try {
-				p.setOption('captions', 'track', {});
-				p.unloadModule('captions');
-			} catch(e) {}
-		}
-
-		var player;
-		window.onYouTubeIframeAPIReady = function() {
-			player = new YT.Player('yt-player', {
-				videoId: 'Y899_4FUS-U',
-				width: '100%',
-				height: '100%',
-				playerVars: {
-					'rel': 0,
-					'cc_load_policy': 0,
-					'cc_lang_pref': 'none'
-				},
-				events: {
-					'onReady': function(event) {
-						disableCaptions(event.target);
-					},
-					'onApiChange': function(event) {
-						disableCaptions(event.target);
-					},
-					'onStateChange': function(event) {
-						if (event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.BUFFERING) {
-							disableCaptions(event.target);
-						}
-					}
-				}
+		(function () {
+			var btn = document.getElementById('yt-facade');
+			if (!btn) return;
+			btn.addEventListener('click', function () {
+				var iframe = document.createElement('iframe');
+				iframe.src = 'https://www.youtube-nocookie.com/embed/Y899_4FUS-U?autoplay=1&rel=0&cc_load_policy=0&cc_lang_pref=none';
+				iframe.title = 'Recuperação de Afogados na Prática';
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+				iframe.allowFullscreen = true;
+				btn.replaceWith(iframe);
 			});
-		};
+		})();
 	</script>
 </section>
 
@@ -847,7 +869,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 <section class="authority-section">
 	<h2 class="section-title authority-title">Quem Ensina</h2>
 	<div class="authority">
-		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" />
+		<img src="/images/Helber-Braga-links.avif" alt="Helber Braga, instrutor do curso" width="260" height="260" loading="lazy" decoding="async" />
 		<div>
 			<h3>Helber Braga</h3>
 			<ul>
@@ -873,7 +895,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Sou guarda-vidas há 4 anos, mas confesso que nunca tinha visto um curso tão prático e direto como esse. As técnicas ensinadas fazem toda a diferença na recuperação de afogados. Se todos os profissionais da área tivessem esse conhecimento, poderíamos evitar muitas mortes!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/bruno-oliveira.avif" alt="Bruno Oliveira" class="featured-photo" />
+				<img src="/images/bruno-oliveira-thumb.avif" alt="Bruno Oliveira" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Bruno Oliveira</div>
 					<div class="author-role">GUARDA-VIDAS</div>
@@ -884,7 +906,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Aprendi a lidar com o estresse do momento e a tomar decisões mais rápidas e seguras. Esse curso vale cada centavo!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/fernanda-miller.avif" alt="Fernanda Miller" class="featured-photo" />
+				<img src="/images/fernanda-miller-thumb.avif" alt="Fernanda Miller" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Fernanda Miller</div>
 					<div class="author-role">GUARDA-VIDAS</div>
@@ -895,7 +917,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="testimonial-card testimonial-featured">
 			<p>"Como professora de natação, sempre ensinei meus alunos a nadar com segurança, mas nunca me senti 100% preparada para lidar com uma emergência real. Depois de fazer o curso 'Recuperação de Afogados na Prática', minha visão mudou completamente! Hoje, sei exatamente como agir se um aluno sofrer um afogamento, e isso me dá muito mais confiança dentro da piscina. Recomendo para todos os profissionais da área!"</p>
 			<div class="testimonial-author featured-author">
-				<img src="/images/maria-clara.avif" alt="Maria Clara" class="featured-photo" />
+				<img src="/images/maria-clara-thumb.avif" alt="Maria Clara" class="featured-photo" width="200" height="200" loading="lazy" decoding="async" />
 				<div>
 					<div class="author-name">Maria Clara</div>
 					<div class="author-role">PROFESSORA DE NATAÇÃO</div>
@@ -914,19 +936,19 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 	<div class="empathy-cards">
 		<div class="empathy-card">
-			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" />
+			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" width="350" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já tirou uma vítima da água e, na hora de agir, bateu a dúvida: o que eu faço primeiro?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" />
+			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" width="350" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já ficou em dúvida sobre o grau do afogamento — e, com isso, sobre qual conduta seguir a partir dali?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" />
+			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" width="350" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já travou na hora de montar ou usar o kit de oxigenoterapia, mesmo já tendo feito algum curso?
 			</div>
@@ -1035,48 +1057,56 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		var cards = Array.prototype.slice.call(track.querySelectorAll('.module-card'));
 		var prev = document.querySelector('.modules-arrow-prev');
 		var next = document.querySelector('.modules-arrow-next');
-		function step() {
-			if (!cards.length) return track.clientWidth;
+		function metrics() {
+			if (!cards.length) return { step: track.clientWidth, max: 0 };
+			var cardW = cards[0].offsetWidth;
 			var gap = parseFloat(getComputedStyle(track).gap) || 0;
-			return cards[0].getBoundingClientRect().width + gap;
+			var stepW = cardW + gap;
+			var visible = Math.max(1, Math.round(track.clientWidth / stepW));
+			return { step: stepW, max: Math.max(0, cards.length - visible) };
 		}
-		function maxIndex() {
-			var visible = Math.max(1, Math.round(track.clientWidth / step()));
-			return Math.max(0, cards.length - visible);
-		}
-		function currentIndex() {
-			return Math.min(maxIndex(), Math.max(0, Math.round(track.scrollLeft / step())));
+		var cached = null;
+		function getMetrics() {
+			if (!cached) cached = metrics();
+			return cached;
 		}
 		function buildDots() {
-			dotsBox.innerHTML = '';
-			for (var i = 0; i <= maxIndex(); i++) {
+			cached = metrics();
+			var frag = document.createDocumentFragment();
+			for (var i = 0; i <= cached.max; i++) {
 				var dot = document.createElement('button');
 				dot.type = 'button';
 				dot.className = 'modules-dot';
 				dot.setAttribute('aria-label', 'Ir para o módulo ' + (i + 1));
 				(function (index) {
 					dot.addEventListener('click', function () {
-						track.scrollTo({ left: index * step(), behavior: 'smooth' });
+						track.scrollTo({ left: index * getMetrics().step, behavior: 'smooth' });
 					});
 				})(i);
-				dotsBox.appendChild(dot);
+				frag.appendChild(dot);
 			}
+			dotsBox.replaceChildren(frag);
 			updateDots();
 		}
 		function updateDots() {
-			var active = currentIndex();
+			var m = getMetrics();
+			var active = Math.min(m.max, Math.max(0, Math.round(track.scrollLeft / m.step)));
 			Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
 				dot.classList.toggle('is-active', i === active);
 			});
 		}
-		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-		if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+		if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -getMetrics().step, behavior: 'smooth' }); });
+		if (next) next.addEventListener('click', function () { track.scrollBy({ left: getMetrics().step, behavior: 'smooth' }); });
 		var ticking = false;
 		track.addEventListener('scroll', function () {
 			if (!ticking) { ticking = true; requestAnimationFrame(function () { updateDots(); ticking = false; }); }
 		}, { passive: true });
-		window.addEventListener('resize', buildDots);
-		buildDots();
+		var resizeTimer;
+		window.addEventListener('resize', function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(function () { requestAnimationFrame(buildDots); }, 150);
+		}, { passive: true });
+		requestAnimationFrame(buildDots);
 	})();
 </script>
 
