@@ -22,8 +22,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" /></noscript>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -114,8 +113,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			display: block;
 			width: 100%;
 			height: 100%;
-			padding: 0;
-			border: none;
 			background: #000;
 			cursor: pointer;
 		}
@@ -134,6 +131,10 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			transform: translate(-50%, -50%);
 			width: 68px;
 			height: 48px;
+			padding: 0;
+			border: none;
+			background: transparent;
+			cursor: pointer;
 			transition: transform 0.2s ease, opacity 0.2s ease;
 			opacity: 0.92;
 		}
@@ -789,9 +790,9 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		@media(max-width:700px){.authority{flex-direction:column;text-align:center}.authority img{width:220px;height:220px}}
 	</style>
 	<Analytics />
-	<MetaPixel />
 </head>
 <body>
+<MetaPixel />
 
 <div class="faixa-topo">🎁 Presente de Natal para você</div>
 
@@ -801,34 +802,34 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<h1>A vítima saiu da água.<br>Agora é com você.</h1>
 	<p class="hero-subtitle">Mas será que ela está realmente salva?</p>
 	<div class="video-wrapper">
-		<button type="button" class="yt-facade" id="yt-facade" aria-label="Reproduzir vídeo de apresentação do curso Recuperação de Afogados na Prática">
+		<div class="yt-facade" id="yt-facade">
 			<img
 				src="/images/video-thumb-afogados.avif"
 				alt="Vídeo de apresentação do curso Recuperação de Afogados na Prática"
 				width="800"
 				height="450"
+				loading="eager"
 				fetchpriority="high"
-				decoding="async"
 			/>
-			<span class="yt-play-btn" aria-hidden="true">
-				<svg viewBox="0 0 68 48" width="68" height="48">
+			<button type="button" class="yt-play-btn" aria-label="Reproduzir vídeo de apresentação do curso Recuperação de Afogados na Prática">
+				<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
 					<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
 					<path d="M 45,24 27,14 27,34" fill="#fff"/>
 				</svg>
-			</span>
-		</button>
+			</button>
+		</div>
 	</div>
 	<script is:inline>
 		(function () {
-			var btn = document.getElementById('yt-facade');
-			if (!btn) return;
-			btn.addEventListener('click', function () {
+			var box = document.getElementById('yt-facade');
+			if (!box) return;
+			box.addEventListener('click', function () {
 				var iframe = document.createElement('iframe');
 				iframe.src = 'https://www.youtube-nocookie.com/embed/Y899_4FUS-U?autoplay=1&rel=0&cc_load_policy=0&cc_lang_pref=none';
 				iframe.title = 'Recuperação de Afogados na Prática';
 				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
 				iframe.allowFullscreen = true;
-				btn.replaceWith(iframe);
+				box.replaceWith(iframe);
 			});
 		})();
 	</script>
@@ -936,19 +937,19 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 	<div class="empathy-cards">
 		<div class="empathy-card">
-			<img src="/images/empathy-new-1.avif" alt="Pessoa confusa e preocupada" width="350" height="250" loading="lazy" decoding="async" />
+			<img src="/images/empathy-new-1-sm.avif" alt="Pessoa confusa e preocupada" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já tirou uma vítima da água e, na hora de agir, bateu a dúvida: o que eu faço primeiro?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-2.avif" alt="Pessoa estudando" width="350" height="250" loading="lazy" decoding="async" />
+			<img src="/images/empathy-new-2-sm.avif" alt="Pessoa estudando" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já ficou em dúvida sobre o grau do afogamento — e, com isso, sobre qual conduta seguir a partir dali?
 			</div>
 		</div>
 		<div class="empathy-card">
-			<img src="/images/empathy-new-3.avif" alt="Pessoa frustrada" width="350" height="250" loading="lazy" decoding="async" />
+			<img src="/images/empathy-new-3-sm.avif" alt="Pessoa frustrada" width="352" height="250" loading="lazy" decoding="async" />
 			<div class="empathy-card-text">
 				... já travou na hora de montar ou usar o kit de oxigenoterapia, mesmo já tendo feito algum curso?
 			</div>
@@ -1106,7 +1107,17 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			clearTimeout(resizeTimer);
 			resizeTimer = setTimeout(function () { requestAnimationFrame(buildDots); }, 150);
 		}, { passive: true });
-		requestAnimationFrame(buildDots);
+		if ('IntersectionObserver' in window) {
+			var obs = new IntersectionObserver(function (entries) {
+				if (entries[0] && entries[0].isIntersecting) {
+					obs.disconnect();
+					buildDots();
+				}
+			}, { rootMargin: '400px' });
+			obs.observe(track);
+		} else {
+			window.addEventListener('load', buildDots, { once: true });
+		}
 	})();
 </script>
 
