@@ -4,7 +4,6 @@ const description = "A vítima está fora da água. Mas será que ela está real
 const checkoutUrl = "https://pay.kiwify.com.br/9oz9UaP?afid=4aXSSSc2&src=recuperacao-de-afogados-na-pratica&utm_source=academia-site&utm_medium=landing&utm_campaign=curso-afogados";
 const whatsappUrl = "https://api.whatsapp.com/send?phone=5547996372129&text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso%20de%20Recupera%C3%A7%C3%A3o%20de%20Afogados";
 import Analytics from '@vercel/analytics/astro';
-import MetaPixel from '../components/MetaPixel.astro';
 import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 ---
 
@@ -22,9 +21,9 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
-	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=optional" rel="stylesheet" /></noscript>
-	<style is:inline>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=optional" rel="stylesheet" /></noscript>
+	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
 		:root {
@@ -793,7 +792,6 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<Analytics />
 </head>
 <body>
-<MetaPixel />
 <main>
 <div class="faixa-topo">🎁 Presente de Natal para você</div>
 
@@ -1189,6 +1187,22 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 
 	<RepasseEtiquetas />
+	<script is:inline>
+		window.addEventListener('load', function () {
+			setTimeout(function () {
+				!function(f,b,e,v,n,t,s)
+				{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+				n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+				if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+				n.queue=[];t=b.createElement(e);t.async=!0;
+				t.src=v;s=b.getElementsByTagName(e)[0];
+				s.parentNode.insertBefore(t,s)}(window, document,'script',
+				'https://connect.facebook.net/en_US/fbevents.js');
+				fbq('init', '1343563476666413');
+				fbq('track', 'PageView');
+			}, 2500);
+		}, { once: true });
+	</script>
 </body>
 </html>
 
