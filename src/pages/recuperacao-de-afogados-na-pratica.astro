@@ -22,8 +22,9 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
-	<style>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=optional" rel="stylesheet" /></noscript>
+	<style is:inline>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 
 		:root {
@@ -793,7 +794,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </head>
 <body>
 <MetaPixel />
-
+<main>
 <div class="faixa-topo">🎁 Presente de Natal para você</div>
 
 <!-- ─── HERO ─────────────────────────────────────────── -->
@@ -805,6 +806,8 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<div class="yt-facade" id="yt-facade">
 			<img
 				src="/images/video-thumb-afogados.avif"
+				srcset="/images/video-thumb-afogados-sm.avif 480w, /images/video-thumb-afogados.avif 800w"
+				sizes="(max-width: 600px) 100vw, 800px"
 				alt="Vídeo de apresentação do curso Recuperação de Afogados na Prática"
 				width="800"
 				height="450"
@@ -1046,7 +1049,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 			</figure>
 			</div>
 			<button class="modules-arrow modules-arrow-next" type="button" aria-label="Ver próximos módulos">&#8250;</button>
-			<div class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></div>
+			<nav class="modules-dots" id="modules-dots" aria-label="Navegação dos módulos"></nav>
 		</div>
 	</div>
 </section>
@@ -1170,6 +1173,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 		<p class="final-offer-guarantee">Garantia incondicional de 7 dias · Pagamento seguro pela Kiwify</p>
 	</div>
 </section>
+</main>
 
 <!-- ─── FOOTER ────────────────────────────────────────── -->
 <footer class="page-footer">
