@@ -44,16 +44,34 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 
 		/* ─── FAIXA TOPO ────────────────────────────────── */
 		.faixa-topo {
-			background-color: #c62828;
-			color: #FFFFFF;
-			text-align: center;
-			font-weight: 700;
+			background-color: #FFD400;
+			color: #111111;
+			font-weight: 800;
 			font-size: clamp(0.8rem, 3.5vw, 1rem);
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
 			line-height: 1.35;
-			padding: 10px 16px;
+			padding: 10px 0;
 			width: 100%;
 			max-width: 100%;
-			overflow-wrap: break-word;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.faixa-topo .faixa-trilho {
+			display: inline-block;
+			white-space: nowrap;
+			animation: faixa-rolar 22s linear infinite;
+			will-change: transform;
+		}
+		.faixa-topo .faixa-trilho span {
+			padding: 0 28px;
+		}
+		@keyframes faixa-rolar {
+			from { transform: translateX(0); }
+			to { transform: translateX(-50%); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.faixa-topo .faixa-trilho { animation: none; }
 		}
 
 		/* ─── HERO ──────────────────────────────────────── */
@@ -794,7 +812,7 @@ import RepasseEtiquetas from '../components/RepasseEtiquetas.astro';
 </head>
 <body>
 <main>
-<div class="faixa-topo">🎁 Presente de Natal para você</div>
+<div class="faixa-topo" aria-label="Assista com o som ligado. Aula gratuita com Helber Braga"><div class="faixa-trilho" aria-hidden="true"><span>Assista com o som ligado</span><span aria-hidden="true">•</span><span>Aula gratuita com Helber Braga</span><span aria-hidden="true">•</span><span>Assista com o som ligado</span><span aria-hidden="true">•</span><span>Aula gratuita com Helber Braga</span><span aria-hidden="true">•</span><span>Assista com o som ligado</span><span aria-hidden="true">•</span><span>Aula gratuita com Helber Braga</span><span aria-hidden="true">•</span><span>Assista com o som ligado</span><span aria-hidden="true">•</span><span>Aula gratuita com Helber Braga</span><span aria-hidden="true">•</span></div></div>
 
 <!-- ─── HERO ─────────────────────────────────────────── -->
 <section class="hero">
